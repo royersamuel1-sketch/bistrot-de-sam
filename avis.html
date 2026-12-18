@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avis clients — Bistrot de Sam</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    html {
+      background-image: linear-gradient(
+        rgba(249, 246, 240, 0.24) 0%,
+        rgba(249, 246, 240, 0.16) 55%,
+        rgba(249, 246, 240, 0.32) 100%
+      ), url("plage.jpeg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    body {
+      color: #111111;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.6;
+      padding: 100px 16px 40px;
+      box-sizing: border-box;
+    }
+
+    .actions {
+      position: fixed;
+      top: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: nowrap;
+      z-index: 10;
+    }
+
+    .nav-cta {
+      text-decoration: none;
+      white-space: nowrap;
+      color: #ffffff;
+      background-color: #7c3d10;
+      border: 1px solid #5c2b0a;
+      border-radius: 999px;
+      padding: 10px 26px;
+      font-family: Arial, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-shadow: none;
+      box-shadow: 0 4px 14px rgba(17, 17, 17, 0.22);
+      transition: background-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background-color: #5c2b0a;
+      transform: translateY(-1px);
+    }
+
+    .lang-switch {
+      position: fixed;
+      top: 26px;
+      right: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      background-color: rgba(249, 246, 240, 0.94);
+      border: 1px solid #7c3d10;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: Arial, sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #111111;
+      text-shadow: none;
+      box-shadow: 0 4px 16px rgba(17, 17, 17, 0.22);
+      z-index: 11;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .lang-switch:hover {
+      background-color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .lang-switch select {
+      border: none;
+      background: transparent;
+      font-family: Arial, sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #111111;
+      cursor: pointer;
+      outline: none;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px 32px;
+      background-color: rgba(249, 246, 240, 0.78);
+      border-radius: 16px;
+      box-shadow: 0 8px 28px rgba(17, 17, 17, 0.18);
+    }
+
+    h1 {
+      text-align: center;
+      font-style: italic;
+      font-size: 2.8rem;
+      margin: 0 0 22px;
+      color: #111111;
+    }
+
+    .avis-liste {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .avis-carte {
+      background-color: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(124, 61, 16, 0.3);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+
+    .avis-entete {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-family: Arial, sans-serif;
+      font-size: 0.98rem;
+    }
+
+    .etoiles {
+      color: #7c3d10;
+      letter-spacing: 2px;
+    }
+
+    .avis-carte p {
+      margin: 0;
+      font-weight: 400;
+      font-style: italic;
+      color: #222222;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-style: italic;
+      margin: 0 0 12px;
+      text-align: center;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+      font-family: Arial, sans-serif;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 160px;
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 9px 12px;
+      font-size: 0.98rem;
+      font-family: Arial, sans-serif;
+      border-radius: 8px;
+      border: 1px solid #7c3d10;
+      background-color: rgba(255, 255, 255, 0.95);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    button {
+      padding: 11px 20px;
+      font-size: 1.05rem;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      border-radius: 999px;
+      border: 1px solid #5c2b0a;
+      background-color: #7c3d10;
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 17, 17, 0.2);
+      transition: background-color 0.25s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #5c2b0a;
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <nav class="actions">
+    <a class="nav-cta" href="index.html" data-i18n="nav_home">Accueil &amp; Menu</a>
+    <a class="nav-cta" href="reservation.html" data-i18n="nav_book">Réserver une table</a>
+    <a class="nav-cta" href="avis.html" data-i18n="nav_reviews">Avis</a>
+  </nav>
+
+  <div class="lang-switch" aria-label="Langue">
+    <span aria-hidden="true">🌐</span>
+    <select id="lang-select">
+      <option value="fr">FR</option>
+      <option value="en">EN</option>
+      <option value="it">IT</option>
+      <option value="es">ES</option>
+      <option value="de">DE</option>
+    </select>
+  </div>
+
+  <main>
+    <h1 data-i18n="title">Avis de nos clients</h1>
+
+    <div id="avis-liste" class="avis-liste">
+      <div class="avis-carte">
+        <div class="avis-entete">
+          <span>Claire M.</span>
+          <span class="etoiles">★★★★★</span>
+        </div>
+        <p data-i18n="review_1">« Cadre magnifique face à la mer, le filet de daurade était parfait et le service très chaleureux. »</p>
+      </div>
+
+      <div class="avis-carte">
+        <div class="avis-entete">
+          <span>Thomas D.</span>
+          <span class="etoiles">★★★★★</span>
+        </div>
+        <p data-i18n="review_2">« Cuisine maison savoureuse du début à la fin. Mention spéciale pour la tarte fine aux pommes ! »</p>
+      </div>
+
+      <div class="avis-carte">
+        <div class="avis-entete">
+          <span>Sophie L.</span>
+          <span class="etoiles">★★★★☆</span>
+        </div>
+        <p data-i18n="review_3">« Très belle découverte au bord de l'eau, équipe attentive aux allergènes. Nous reviendrons avec plaisir. »</p>
+      </div>
+    </div>
+
+    <h2 data-i18n="form_title">Laisser un avis</h2>
+    <form id="avis-form">
+      <div class="row-2">
+        <div>
+          <label for="auteur" data-i18n="author_label">Votre nom</label>
+          <input id="auteur" type="text" placeholder="Ex : Marc B." required>
+        </div>
+        <div>
+          <label for="note" data-i18n="rating_label">Note</label>
+          <select id="note" required>
+            <option value="5">5 / 5 ★★★★★</option>
+            <option value="4">4 / 5 ★★★★☆</option>
+            <option value="3">3 / 5 ★★★☆☆</option>
+            <option value="2">2 / 5 ★★☆☆☆</option>
+            <option value="1">1 / 5 ★☆☆☆☆</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="commentaire" data-i18n="comment_label">Votre message</label>
+        <textarea id="commentaire" placeholder="Partagez votre expérience au Bistrot de Sam..." required></textarea>
+      </div>
+
+      <button type="submit" data-i18n="submit_btn">Publier mon avis</button>
+    </form>
+  </main>
+
+  <script>
+    const translations = {
+      fr: {
+        nav_home: "Accueil & Menu",
+        nav_book: "Réserver une table",
+        nav_reviews: "Avis",
+        title: "Avis de nos clients",
+        review_1: "« Cadre magnifique face à la mer, le filet de daurade était parfait et le service très chaleureux. »",
+        review_2: "« Cuisine maison savoureuse du début à la fin. Mention spéciale pour la tarte fine aux pommes ! »",
+        review_3: "« Très belle découverte au bord de l'eau, équipe attentive aux allergènes. Nous reviendrons avec plaisir. »",
+        form_title: "Laisser un avis",
+        author_label: "Votre nom",
+        rating_label: "Note",
+        comment_label: "Votre message",
+        submit_btn: "Publier mon avis",
+        placeholder_author: "Ex : Marc B.",
+        placeholder_comment: "Partagez votre expérience au Bistrot de Sam..."
+      },
+      en: {
+        nav_home: "Home & Menu",
+        nav_book: "Book a table",
+        nav_reviews: "Reviews",
+        title: "Guest reviews",
+        review_1: "“Stunning sea view, the roasted sea bream was spot on and the service was wonderfully warm.”",
+        review_2: "“Delicious homemade food from start to finish. Special shout-out to the warm apple tart!”",
+        review_3: "“A lovely beachfront find, team very attentive to allergens. We will gladly return.”",
+        form_title: "Leave a review",
+        author_label: "Your name",
+        rating_label: "Rating",
+        comment_label: "Your message",
+        submit_btn: "Publish review",
+        placeholder_author: "E.g. Marc B.",
+        placeholder_comment: "Share your experience at Bistrot de Sam..."
+      },
+      it: {
+        nav_home: "Home & Menu",
+        nav_book: "Prenota un tavolo",
+        nav_reviews: "Recensioni",
+        title: "Recensioni dei clienti",
+        review_1: "« Splendida vista sul mare, il filetto di orata era perfetto e il servizio molto accogliente. »",
+        review_2: "« Cucina fatta in casa squisita dall'inizio alla fine. Menzione speciale per la crostatina alle mele! »",
+        review_3: "« Bella scoperta sul mare, staff attento agli allergeni. Torneremo senz'altro. »",
+        form_title: "Lascia una recensione",
+        author_label: "Il tuo nome",
+        rating_label: "Valutazione",
+        comment_label: "Il tuo messaggio",
+        submit_btn: "Pubblica recensione",
+        placeholder_author: "Es. Marc B.",
+        placeholder_comment: "Condividi la tua esperienza al Bistrot de Sam..."
+      },
+      es: {
+        nav_home: "Inicio y Menú",
+        nav_book: "Reservar mesa",
+        nav_reviews: "Opiniones",
+        title: "Opiniones de clientes",
+        review_1: "« Entorno precioso frente al mar, la dorada estaba perfecta y el trato muy cercano. »",
+        review_2: "« Cocina casera deliciosa de principio a fin. ¡Mención especial para la tarta fina de manzana! »",
+        review_3: "« Muy buen hallazgo junto al agua, equipo atento con los alérgenos. Volveremos encantados. »",
+        form_title: "Deja una opinión",
+        author_label: "Tu nombre",
+        rating_label: "Valoración",
+        comment_label: "Tu mensaje",
+        submit_btn: "Publicar opinión",
+        placeholder_author: "Ej. Marc B.",
+        placeholder_comment: "Comparte tu experiencia en Bistrot de Sam..."
+      },
+      de: {
+        nav_home: "Start & Menü",
+        nav_book: "Tisch reservieren",
+        nav_reviews: "Bewertungen",
+        title: "Gästebewertungen",
+        review_1: "„Wunderschöne Lage am Meer, das Doradenfilet war perfekt und der Service sehr herzlich.“",
+        review_2: "„Hausgemachte Küche von Anfang bis Ende. Besonders die warme Apfeltarte hat begeistert!“",
+        review_3: "„Schöne Entdeckung am Strand, Team sehr aufmerksam bei Allergenen. Wir kommen gern wieder.“",
+        form_title: "Bewertung abgeben",
+        author_label: "Ihr Name",
+        rating_label: "Bewertung",
+        comment_label: "Ihre Nachricht",
+        submit_btn: "Bewertung veröffentlichen",
+        placeholder_author: "Z. B. Marc B.",
+        placeholder_comment: "Teilen Sie Ihre Erfahrungen im Bistrot de Sam..."
+      }
+    };
+
+    const select = document.getElementById("lang-select");
+    const auteurInput = document.getElementById("auteur");
+    const commentaireInput = document.getElementById("commentaire");
+
+    function applyLang(lang) {
+      const dict = translations[lang] || translations.fr;
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      if (dict.placeholder_author) auteurInput.placeholder = dict.placeholder_author;
+      if (dict.placeholder_comment) commentaireInput.placeholder = dict.placeholder_comment;
+
+      localStorage.setItem("bistrot_lang", lang);
+    }
+
+    const savedLang = localStorage.getItem("bistrot_lang") || "fr";
+    select.value = savedLang;
+    applyLang(savedLang);
+    select.addEventListener("change", () => applyLang(select.value));
+
+    const form = document.getElementById("avis-form");
+    const liste = document.getElementById("avis-liste");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const auteur = auteurInput.value.trim();
+      const note = parseInt(document.getElementById("note").value, 10);
+      const commentaire = commentaireInput.value.trim();
+      const etoiles = "★".repeat(note) + "☆".repeat(5 - note);
+
+      const carte = document.createElement("div");
+      carte.className = "avis-carte";
+      carte.innerHTML = `
+        <div class="avis-entete">
+          <span></span>
+          <span class="etoiles">${etoiles}</span>
+        </div>
+        <p></p>
+      `;
+      carte.querySelector(".avis-entete span").textContent = auteur;
+      carte.querySelector("p").textContent = `« ${commentaire} »`;
+
+      liste.prepend(carte);
+      form.reset();
+      applyLang(select.value);
+    });
+  </script>
+</body>
+</html>
