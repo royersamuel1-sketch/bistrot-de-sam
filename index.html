@@ -154,7 +154,7 @@
       border-radius: 999px;
       background: rgba(249, 246, 240, 0.94);
       border: 1px solid #7c3d10;
-      color: #111111;
+     color: #111111;
       text-decoration: none;
       box-shadow: 0 3px 12px rgba(17, 17, 17, 0.16);
       transition: background-color 0.2s ease, transform 0.2s ease;
@@ -163,6 +163,36 @@
     a.contact-item:hover {
       background: #ffffff;
       transform: translateY(-1px);
+    }
+
+    /* Rendu ordinateur */
+    @media (min-width: 601px) {
+      body {
+        padding-top: 92px;
+      }
+
+      .actions {
+        position: fixed;
+        top: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        z-index: 10;
+      }
+      }
+
+      .lang-switch {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        z-index: 11;
+      }
+
+      main {
+        margin-top: 16px;
+      }
     }
 /* Rendu mobile uniquement (600 px et moins) */
     @media (max-width: 600px) {
@@ -183,6 +213,9 @@
       }
 
       body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
         font-size: 1.08rem;
         line-height: 1.5;
         padding: 14px 12px 36px;
@@ -197,9 +230,26 @@
           0 0 22px rgba(249, 246, 240, 0.92);
       }
 
-      .lang-switch {
+      .actions {
+        order: 1;
         position: static;
+        transform: none;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        max-width: 100%;
         margin: 0 auto 10px;
+      }
+
+      .lang-switch {
+        order: 2;
+        position: static;
+        display: inline-flex;
+        width: fit-content;
+        margin: 0 auto 18px;
         padding: 6px 12px;
         font-size: 0.92rem;
         text-shadow: none;
@@ -209,17 +259,6 @@
         font-size: 0.92rem;
       }
 
-      .actions {
-        position: static;
-        transform: none;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-        margin-bottom: 18px;
-        max-width: 100%;
-      }
-
       .nav-cta {
         padding: 8px 12px;
         font-size: 0.85rem;
@@ -227,6 +266,7 @@
       }
 
       main {
+        order: 3;
         position: static;
         transform: none;
         width: 100%;
@@ -274,6 +314,8 @@
         justify-content: center;
         box-sizing: border-box;
         text-shadow: none;
+      }
+    }
       }
     }/* Rendu mobile uniquement (600 px et moins) */
 /* Rendu ordinateur */
