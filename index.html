@@ -8,7 +8,6 @@
     html, body {
       height: 100%;
       margin: 0;
-      overflow: hidden;
     }
 
     html {
@@ -25,26 +24,11 @@
     body {
       color: #0b0b0b;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.78rem;
       font-weight: 900;
-      line-height: 1.52;
       text-shadow:
         0 1px 0 rgba(255, 255, 255, 1),
         0 0 8px rgba(255, 255, 255, 0.98),
         0 0 22px rgba(249, 246, 240, 0.95);
-    }
-
-    .actions {
-      position: fixed;
-      top: 26px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      flex-wrap: nowrap;
-      z-index: 10;
     }
 
     .nav-cta {
@@ -54,9 +38,7 @@
       background-color: #7c3d10;
       border: 1px solid #5c2b0a;
       border-radius: 999px;
-      padding: 10px 24px;
       font-family: Arial, sans-serif;
-      font-size: 1.06rem;
       font-weight: 700;
       letter-spacing: 0.02em;
       text-shadow: none;
@@ -70,9 +52,6 @@
     }
 
     .lang-switch {
-      position: fixed;
-      top: 26px;
-      right: 28px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -80,14 +59,11 @@
       background-color: rgba(249, 246, 240, 0.94);
       border: 1px solid #7c3d10;
       border-radius: 999px;
-      padding: 8px 14px;
       font-family: Arial, sans-serif;
-      font-size: 1rem;
       font-weight: 700;
       color: #111111;
       text-shadow: none;
       box-shadow: 0 4px 16px rgba(17, 17, 17, 0.22);
-      z-index: 11;
       transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
@@ -100,7 +76,6 @@
       border: none;
       background: transparent;
       font-family: Arial, sans-serif;
-      font-size: 1rem;
       font-weight: 700;
       color: #111111;
       cursor: pointer;
@@ -108,11 +83,6 @@
     }
 
     main {
-      position: fixed;
-      top: 37vh;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(1140px, calc(100% - 56px));
       background: none;
       border: none;
       box-shadow: none;
@@ -123,70 +93,321 @@
     h1 {
       text-align: center;
       font-style: italic;
-      font-size: 4.8rem;
       font-weight: 900;
       line-height: 1.1;
-      margin: 0 0 18px;
       color: #0b0b0b;
     }
 
     .intro {
       text-align: center;
       font-style: italic;
-      font-size: 2rem;
       font-weight: 900;
-      margin: 0 0 8px;
       color: #0b0b0b;
     }
 
     .allergenes {
       text-align: center;
       font-style: italic;
-      font-size: 1.65rem;
       font-weight: 900;
       color: #111111;
-      margin: 0 0 24px;
     }
 
     ul {
       list-style: none;
       padding: 0;
       margin: 0 auto;
-      max-width: 1060px;
       text-align: center;
     }
 
     li {
-      margin-bottom: 14px;
       font-weight: 900;
     }
 
-   li strong,
+    li strong,
     li em {
       font-weight: 900;
     }
 
     li strong {
       text-decoration: underline;
-      text-decoration-thickness: 4px;
-      text-decoration-color: #0b0b0b;
-      text-underline-offset: 6px;
-    }
-
-
-    li strong {
-      text-decoration: underline;
       text-decoration-thickness: 2px;
+      text-decoration-color: #0b0b0b;
       text-underline-offset: 5px;
     }
 
-    @media (max-width: 768px) {
-      /* ... tout le bloc mobile ici ... */
+    .contact-bar {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      text-shadow: none;
     }
-  </style>
-</head>
-<body>
-  <nav class="actions">
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(249, 246, 240, 0.94);
+      border: 1px solid #7c3d10;
+      color: #111111;
+      text-decoration: none;
+      box-shadow: 0 3px 12px rgba(17, 17, 17, 0.16);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    a.contact-item:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+/* Rendu mobile uniquement (600 px et moins) */
+    @media (max-width: 600px) {
+      html, body {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      html {
+        background-image: linear-gradient(
+          rgba(249, 246, 240, 0.34) 0%,
+          rgba(249, 246, 240, 0.42) 55%,
+          rgba(249, 246, 240, 0.52) 100%
+        ), url("plage.jpeg");
+        background-attachment: scroll;
+      }
+
+      body {
+        font-size: 1.08rem;
+        line-height: 1.5;
+        padding: 14px 12px 36px;
+        box-sizing: border-box;
+        text-align: center;
+        color: #050505;
+        text-shadow:
+          0 1px 0 #ffffff,
+          -1px 0 0 #ffffff,
+          1px 0 0 #ffffff,
+          0 0 10px rgba(255, 255, 255, 0.98),
+          0 0 22px rgba(249, 246, 240, 0.92);
+      }
+
+      .lang-switch {
+        position: static;
+        margin: 0 auto 10px;
+        padding: 6px 12px;
+        font-size: 0.92rem;
+        text-shadow: none;
+      }
+
+      .lang-switch select {
+        font-size: 0.92rem;
+      }
+
+      .actions {
+        position: static;
+        transform: none;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 18px;
+        max-width: 100%;
+      }
+
+      .nav-cta {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+        text-shadow: none;
+      }
+
+      main {
+        position: static;
+        transform: none;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px 4px;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      h1 {
+        font-size: 2.45rem;
+        margin: 0 0 10px;
+      }
+
+      .intro {
+        font-size: 1.15rem;
+        margin: 0 0 8px;
+      }
+
+      .allergenes {
+        font-size: 1rem;
+        margin: 0 0 16px;
+      }
+
+      ul {
+        max-width: 100%;
+      }
+
+      li {
+        margin-bottom: 12px;
+        text-align: left;
+      }
+
+      .contact-bar {
+        flex-direction: column;
+        align-items: center;
+        font-size: 0.92rem;
+      }
+
+      .contact-item {
+        width: 100%;
+        max-width: 340px;
+        justify-content: center;
+        box-sizing: border-box;
+        text-shadow: none;
+      }
+    }/* Rendu mobile uniquement (600 px et moins) */
+/* Rendu ordinateur */
+    @media (min-width: 601px) {
+      .actions {
+        position: fixed;
+        top: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        z-index: 10;
+      }
+
+      .lang-switch {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        z-index: 11;
+      }
+    }	
+    @media (max-width: 600px) {
+      html, body {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      html {
+        background-image: linear-gradient(
+          rgba(249, 246, 240, 0.34) 0%,
+          rgba(249, 246, 240, 0.42) 55%,
+          rgba(249, 246, 240, 0.52) 100%
+        ), url("plage.jpeg");
+        background-attachment: scroll;
+      }
+
+      body {
+        font-size: 1.08rem;
+        line-height: 1.5;
+        padding: 14px 12px 36px;
+        box-sizing: border-box;
+        text-align: center;
+        color: #050505;
+        text-shadow:
+          0 1px 0 #ffffff,
+          -1px 0 0 #ffffff,
+          1px 0 0 #ffffff,
+          0 0 10px rgba(255, 255, 255, 0.98),
+          0 0 22px rgba(249, 246, 240, 0.92);
+      }
+
+      .lang-switch {
+        position: static;
+        margin: 0 auto 10px;
+        padding: 6px 12px;
+        font-size: 0.92rem;
+        text-shadow: none;
+      }
+
+      .lang-switch select {
+        font-size: 0.92rem;
+      }
+
+      .actions {
+        position: static;
+        transform: none;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 18px;
+        max-width: 100%;
+      }
+
+      .nav-cta {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+        text-shadow: none;
+      }
+
+      main {
+        position: static;
+        transform: none;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px 4px;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      h1 {
+        font-size: 2.45rem;
+        margin: 0 0 10px;
+      }
+
+      .intro {
+        font-size: 1.15rem;
+        margin: 0 0 8px;
+      }
+
+      .allergenes {
+        font-size: 1rem;
+        margin: 0 0 16px;
+      }
+
+      ul {
+        max-width: 100%;
+      }
+
+      li {
+        margin-bottom: 12px;
+        text-align: left;
+      }
+
+      .contact-bar {
+        flex-direction: column;
+        align-items: center;
+        font-size: 0.92rem;
+      }
+
+      .contact-item {
+        width: 100%;
+        max-width: 340px;
+        justify-content: center;
+        box-sizing: border-box;
+        text-shadow: none;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -218,6 +439,12 @@
       <li data-i18n-html="main"><strong>Plat :</strong> Filet de daurade rôti, légumes de saison du Var, Domaine de la Piboule <em>(Allergènes : poisson)</em></li>
       <li data-i18n-html="dessert"><strong>Dessert :</strong> Tarte fine aux pommes tiède et sa boule de glace yaourt aux amandes <em>(Allergènes : gluten, fruits à coque, lait)</em></li>
     </ul>
+
+    <div class="contact-bar" aria-label="Contact et accès">
+      <a class="contact-item" href="tel:+33494000000" data-i18n="call_cta">📞 Appeler : 04 94 00 00 00</a>
+      <span class="contact-item" data-i18n="address_text">📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer</span>
+      <a class="contact-item" href="https://www.google.com/maps/search/?api=1&query=12+Quai+des+Pecheurs+83240+Cavalaire-sur-Mer" target="_blank" rel="noopener" data-i18n="route_cta">🧭 Itinéraire</a>
+    </div>
   </main>
 
   <script>
@@ -231,7 +458,10 @@
         allergens: "Information allergènes : consultez notre équipe en salle pour tout détail sur les préparations du jour.",
         starter: "<strong>Entrée :</strong> Velouté de courge et noisettes torréfiées, truffes blanches du Piémont <em>(Allergènes : fruits à coque, lait)</em>",
         main: "<strong>Plat :</strong> Filet de daurade rôti, légumes de saison du Var, Domaine de la Piboule <em>(Allergènes : poisson)</em>",
-        dessert: "<strong>Dessert :</strong> Tarte fine aux pommes tiède et sa boule de glace yaourt aux amandes <em>(Allergènes : gluten, fruits à coque, lait)</em>"
+        dessert: "<strong>Dessert :</strong> Tarte fine aux pommes tiède et sa boule de glace yaourt aux amandes <em>(Allergènes : gluten, fruits à coque, lait)</em>",
+        call_cta: "📞 Appeler : 04 94 00 00 00",
+        address_text: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
+        route_cta: "🧭 Itinéraire"
       },
       en: {
         nav_home: "Home & Menu",
@@ -242,7 +472,10 @@
         allergens: "Allergen info: please ask our staff for full details on today's dishes.",
         starter: "<strong>Starter:</strong> Roasted squash velouté with toasted hazelnuts, Piedmont white truffles <em>(Allergens: tree nuts, dairy)</em>",
         main: "<strong>Main:</strong> Roasted sea bream fillet, seasonal Var vegetables, Domaine de la Piboule <em>(Allergens: fish)</em>",
-        dessert: "<strong>Dessert:</strong> Warm apple tart with almond yogurt ice cream <em>(Allergens: gluten, tree nuts, dairy)</em>"
+        dessert: "<strong>Dessert:</strong> Warm apple tart with almond yogurt ice cream <em>(Allergens: gluten, tree nuts, dairy)</em>",
+        call_cta: "📞 Call: 04 94 00 00 00",
+        address_text: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
+        route_cta: "🧭 Directions"
       },
       it: {
         nav_home: "Home & Menu",
@@ -253,7 +486,10 @@
         allergens: "Allergeni: chiedete al nostro staff per i dettagli sui piatti del giorno.",
         starter: "<strong>Antipasto:</strong> Vellutata di zucca e nocciole tostate, tartufi bianchi del Piemonte <em>(Allergeni: frutta a guscio, latte)</em>",
         main: "<strong>Secondo:</strong> Filetto di orata arrosto, verdure di stagione del Var, Domaine de la Piboule <em>(Allergeni: pesce)</em>",
-        dessert: "<strong>Dolce:</strong> Crostatina tiepida alle mele con gelato allo yogurt e mandorle <em>(Allergeni: glutine, frutta a guscio, latte)</em>"
+        dessert: "<strong>Dolce:</strong> Crostatina tiepida alle mele con gelato allo yogurt e mandorle <em>(Allergeni: glutine, frutta a guscio, latte)</em>",
+        call_cta: "📞 Chiama: 04 94 00 00 00",
+        address_text: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
+        route_cta: "🧭 Indicazioni"
       },
       es: {
         nav_home: "Inicio y Menú",
@@ -264,7 +500,10 @@
         allergens: "Alérgenos: consulte con nuestro equipo para conocer el detalle de los platos del día.",
         starter: "<strong>Entrante:</strong> Crema de calabaza y avellanas tostadas, trufa blanca del Piamonte <em>(Alérgenos: frutos secos, lácteos)</em>",
         main: "<strong>Plato principal:</strong> Filete de dorada asada, verduras de temporada del Var, Domaine de la Piboule <em>(Alérgenos: pescado)</em>",
-        dessert: "<strong>Postre:</strong> Tarta fina de manzana tibia con helado de yogur y almendras <em>(Alérgenos: gluten, frutos secos, lácteos)</em>"
+        dessert: "<strong>Postre:</strong> Tarta fina de manzana tibia con helado de yogur y almendras <em>(Alérgenos: gluten, frutos secos, lácteos)</em>",
+        call_cta: "📞 Llamar: 04 94 00 00 00",
+        address_text: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
+        route_cta: "🧭 Cómo llegar"
       },
       de: {
         nav_home: "Start & Menü",
@@ -275,7 +514,10 @@
         allergens: "Allergene: Fragen Sie unser Servicepersonal nach Details zu den heutigen Gerichten.",
         starter: "<strong>Vorspeise:</strong> Kürbis-Velouté mit gerösteten Haselnüssen, weißer Trüffel aus dem Piemont <em>(Allergene: Schalenfrüchte, Milch)</em>",
         main: "<strong>Hauptgang:</strong> Gebratenes Doradenfilet, Gemüse der Saison aus dem Var, Domaine de la Piboule <em>(Allergene: Fisch)</em>",
-        dessert: "<strong>Dessert:</strong> Warme Apfeltarte mit Mandel-Joghurt-Eis <em>(Allergene: Gluten, Schalenfrüchte, Milch)</em>"
+        dessert: "<strong>Dessert:</strong> Warme Apfeltarte mit Mandel-Joghurt-Eis <em>(Allergene: Gluten, Schalenfrüchte, Milch)</em>",
+        call_cta: "📞 Anrufen: 04 94 00 00 00",
+        address_text: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
+        route_cta: "🧭 Route"
       }
     };
 
