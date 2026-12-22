@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carte du restaurant — Bistrot de Sam</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    html {
+      position: relative;
+      background-color: #f9f6f0;
+    }
+
+    html::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image: linear-gradient(
+        rgba(249, 246, 240, 0.24) 0%,
+        rgba(249, 246, 240, 0.36) 55%,
+        rgba(249, 246, 240, 0.50) 100%
+      ), url("plage.jpeg");
+      background-size: cover;
+      background-position: center;
+      filter: blur(5px);
+      transform: scale(1.06);
+      transform-origin: center;
+      pointer-events: none;
+    }
+
+    body {
+      color: #050505;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 900;
+      text-shadow:
+        0 1px 0 rgba(255, 255, 255, 1),
+        0 0 12px rgba(255, 255, 255, 0.98),
+        0 0 26px rgba(249, 246, 240, 0.96);
+    }
+
+    .nav-cta {
+      text-decoration: none;
+      white-space: nowrap;
+      color: #ffffff;
+      background-color: #7c3d10;
+      border: 1px solid #5c2b0a;
+      border-radius: 999px;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-shadow: none;
+      box-shadow: 0 4px 14px rgba(17, 17, 17, 0.22);
+      transition: background-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .nav-cta:hover,
+    .nav-cta[aria-current="page"] {
+      background-color: #5c2b0a;
+      transform: translateY(-1px);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      background-color: rgba(249, 246, 240, 0.94);
+      border: 1px solid #7c3d10;
+      border-radius: 999px;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      color: #111111;
+      text-shadow: none;
+      box-shadow: 0 4px 16px rgba(17, 17, 17, 0.22);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .lang-switch:hover {
+      background-color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .lang-switch select {
+      border: none;
+      background: transparent;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      color: #111111;
+      cursor: pointer;
+      outline: none;
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px 56px;
+      text-align: center;
+    }
+
+    h1 {
+      font-style: italic;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      line-height: 1.12;
+      color: #050505;
+      margin: 0 0 12px;
+    }
+
+    .allergenes {
+      font-style: italic;
+      font-weight: 900;
+      font-size: 1.12rem;
+      line-height: 1.45;
+      color: #050505;
+      margin: 0 0 32px;
+      text-shadow:
+        0 1px 0 rgba(255, 255, 255, 1),
+        0 0 14px rgba(255, 255, 255, 1),
+        0 0 28px rgba(249, 246, 240, 0.98);
+    }
+
+    .carte-grille {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 36px;
+      margin: 0 auto;
+      text-align: left;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+
+    .carte-bloc {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 6px 4px;
+      box-shadow: none;
+    }
+
+    .carte-bloc h2 {
+      margin: 0 0 12px;
+      font-size: 1.28rem;
+      font-style: normal;
+      color: #050505;
+      text-align: center;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-decoration-color: #7c3d10;
+      text-underline-offset: 4px;
+    }
+
+    .carte-plats {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .carte-plats li {
+      margin-bottom: 10px;
+    }
+
+    .carte-plats li:last-child {
+      margin-bottom: 0;
+    }
+
+    .ligne-plat {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin: 0 0 4px;
+      font-size: 1.03rem;
+      line-height: 1.5;
+      color: #050505;
+    }
+
+    .ligne-plat > span:first-child {
+      flex: 1;
+      text-align: left;
+      font-style: italic;
+    }
+
+    .carte-bloc[data-section="entrees"] .ligne-plat::before,
+    .carte-bloc[data-section="plats"] .ligne-plat::before {
+      content: "•";
+      color: #7c3d10;
+      font-style: normal;
+      width: 12px;
+      flex-shrink: 0;
+    }
+
+    .prix {
+      min-width: 52px;
+      text-align: right;
+      white-space: nowrap;
+      font-style: normal;
+      color: #5c2b0a;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .carte-bloc p {
+      margin: 0 0 6px;
+      font-size: 1.03rem;
+      line-height: 1.55;
+      color: #050505;
+    }
+
+    .allergene-tag {
+      font-style: italic;
+      font-weight: 900;
+      font-size: 0.98rem;
+      color: #050505;
+      margin-bottom: 0;
+      text-shadow:
+        0 1px 0 rgba(255, 255, 255, 1),
+        0 0 12px rgba(255, 255, 255, 0.98);
+    }
+
+    .contact-bar {
+      margin-top: 72px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      text-shadow: none;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(249, 246, 240, 0.94);
+      border: 1px solid #7c3d10;
+      color: #111111;
+      text-decoration: none;
+      box-shadow: 0 3px 12px rgba(17, 17, 17, 0.16);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    a.contact-item:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    @media (min-width: 601px) {
+      body {
+        padding-top: 92px;
+      }
+
+      .actions {
+        position: fixed;
+        top: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        z-index: 10;
+      }
+
+      .lang-switch {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        z-index: 11;
+        padding: 6px 12px;
+      }
+
+      .nav-cta {
+        padding: 9px 15px;
+        font-size: 0.92rem;
+      }
+
+      main {
+        margin-top: 20vh;
+      }
+
+      h1 {
+        font-size: 3.2rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      html, body {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 14px 12px 36px;
+        box-sizing: border-box;
+      }
+
+      .actions {
+        order: 1;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .lang-switch {
+        order: 2;
+        margin-bottom: 18px;
+        padding: 6px 12px;
+        font-size: 0.92rem;
+        text-shadow: none;
+      }
+
+      .nav-cta {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+        text-shadow: none;
+      }
+
+      main {
+        order: 3;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0 4px;
+      }
+
+      h1 {
+        font-size: 2.35rem;
+      }
+
+      .allergenes {
+        font-size: 1.02rem;
+      }
+
+      .carte-grille {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .contact-bar {
+        margin-top: 36px;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .contact-item {
+        width: 100%;
+        max-width: 340px;
+        justify-content: center;
+        box-sizing: border-box;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="actions" aria-label="Navigation principale">
+    <a class="nav-cta" href="index.html" data-i18n="nav_home">Accueil</a>
+    <a class="nav-cta" href="carte.html" aria-current="page" data-i18n="nav_menu">Carte du restaurant</a>
+    <a class="nav-cta" href="reservation.html" data-i18n="nav_book">Réserver une table</a>
+    <a class="nav-cta" href="avis.html" data-i18n="nav_reviews">Avis</a>
+  </nav>
+
+  <div class="lang-switch" aria-label="Langue">
+    <span aria-hidden="true">🌐</span>
+    <select id="lang-select">
+      <option value="fr">FR</option>
+      <option value="en">EN</option>
+      <option value="it">IT</option>
+      <option value="es">ES</option>
+      <option value="de">DE</option>
+    </select>
+  </div>
+
+  <main>
+    <h1 data-i18n="title">Carte du restaurant</h1>
+    <p class="allergenes" data-i18n="allergens">Information allergènes : consultez notre équipe en salle pour tout détail sur les préparations du jour.</p>
+
+    <section class="carte-grille" aria-label="Services de la carte">
+      <article class="carte-bloc" data-section="entrees">
+        <h2 data-i18n="starter_label">Entrées</h2>
+        <ul class="carte-plats">
+          <li class="ligne-plat"><span data-i18n="starter_1_desc">Ceviche de dorade</span><span class="prix">16 €</span></li>
+          <li class="ligne-plat"><span data-i18n="starter_2_desc">Ceviche (version plat)</span><span class="prix">24 €</span></li>
+          <li class="ligne-plat"><span data-i18n="starter_3_desc">Nems de poulet</span><span class="prix">14 €</span></li>
+          <li class="ligne-plat"><span data-i18n="starter_4_desc">Épi de maïs grillé</span><span class="prix">13 €</span></li>
+          <li class="ligne-plat"><span data-i18n="starter_5_desc">Salade César</span><span class="prix">17 €</span></li>
+          <li class="ligne-plat"><span data-i18n="starter_6_desc">Salade de chèvre rôti</span><span class="prix">16 €</span></li>
+          <li class="ligne-plat"><span data-i18n="starter_7_desc">Salade italienne</span><span class="prix">15 €</span></li>
+        </ul>
+      </article>
+
+      <article class="carte-bloc" data-section="plats">
+        <h2 data-i18n="main_label">Plats</h2>
+        <ul class="carte-plats">
+          <li class="ligne-plat"><span data-i18n="main_1_desc">Burger maison, frites, salade</span><span class="prix">22 €</span></li>
+          <li class="ligne-plat"><span data-i18n="main_2_desc">Dos de cabillaud rôti en croûte de parmesan</span><span class="prix">28 €</span></li>
+          <li class="ligne-plat"><span data-i18n="main_3_desc">Gambas sauvages cuites à la plancha</span><span class="prix">31 €</span></li>
+          <li class="ligne-plat"><span data-i18n="main_4_desc">Pièce de bœuf du boucher environ 250 g</span><span class="prix">32 €</span></li>
+          <li class="ligne-plat"><span data-i18n="main_5_desc">Épaule de cochon ibérique</span><span class="prix">29 €</span></li>
+          <li class="ligne-plat"><span data-i18n="main_6_desc">Tartare de bœuf, frites, salade</span><span class="prix">23 €</span></li>
+        </ul>
+      </article>
+
+      <article class="carte-bloc" data-section="desserts">
+        <h2 data-i18n="dessert_label">Desserts</h2>
+        <ul class="carte-plats">
+          <li>
+            <div class="ligne-plat"><span data-i18n="dessert_desc">Tarte fine aux pommes tiède et sa boule de glace yaourt aux amandes</span><span class="prix">12 €</span></div>
+            <p class="allergene-tag" data-i18n="dessert_allergens">Allergènes : gluten, fruits à coque, lait</p>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <div class="contact-bar" aria-label="Contact et accès">
+      <a class="contact-item" href="tel:+33494000000" data-i18n="call_cta">📞 Appeler : 04 94 00 00 00</a>
+      <span class="contact-item" data-i18n="address_text">📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer</span>
+      <a class="contact-item" href="https://www.google.com/maps/search/?api=1&query=12+Quai+des+Pecheurs+83240+Cavalaire-sur-Mer" target="_blank" rel="noopener" data-i18n="route_cta">🧭 Itinéraire</a>
+    </div>
+  </main>
+
+  <script>
+    const translations = {
+      fr: {
+        nav_home: "Accueil",
+        nav_menu: "Carte du restaurant",
+        nav_book: "Réserver une table",
+        nav_reviews: "Avis",
+        title: "Carte du restaurant",
+        allergens: "Information allergènes : consultez notre équipe en salle pour tout détail sur les préparations du jour.",
+        starter_label: "Entrées",
+        starter_1_desc: "Ceviche de dorade",
+        starter_2_desc: "Ceviche (version plat)",
+        starter_3_desc: "Nems de poulet",
+        starter_4_desc: "Épi de maïs grillé",
+        starter_5_desc: "Salade César",
+        starter_6_desc: "Salade de chèvre rôti",
+        starter_7_desc: "Salade italienne",
+        main_label: "Plats",
+        main_1_desc: "Burger maison, frites, salade",
+        main_2_desc: "Dos de cabillaud rôti en croûte de parmesan",
+        main_3_desc: "Gambas sauvages cuites à la plancha",
+        main_4_desc: "Pièce de bœuf du boucher environ 250 g",
+        main_5_desc: "Épaule de cochon ibérique",
+        main_6_desc: "Tartare de bœuf, frites, salade",
+        dessert_label: "Desserts",
+        dessert_desc: "Tarte fine aux pommes tiède et sa boule de glace yaourt aux amandes",
+        dessert_allergens: "Allergènes : gluten, fruits à coque, lait",
+        call_cta: "📞 Appeler : 04 94 00 00 00",
+        address_text: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
+        route_cta: "🧭 Itinéraire"
+      },
+      en: {
+        nav_home: "Home",
+        nav_menu: "Restaurant Menu",
+        nav_book: "Book a table",
+        nav_reviews: "Reviews",
+        title: "Restaurant Menu",
+        allergens: "Allergen info: please ask our staff for full details on today's dishes.",
+        starter_label: "Starters",
+        starter_1_desc: "Sea bream ceviche",
+        starter_2_desc: "Ceviche (main portion)",
+        starter_3_desc: "Chicken spring rolls",
+        starter_4_desc: "Grilled corn on the cob",
+        starter_5_desc: "Caesar salad",
+        starter_6_desc: "Roasted goat cheese salad",
+        starter_7_desc: "Italian salad",
+        main_label: "Mains",
+        main_1_desc: "Homemade burger, fries, salad",
+        main_2_desc: "Roasted cod loin with parmesan crust",
+        main_3_desc: "Wild plancha-grilled prawns",
+        main_4_desc: "Butcher's cut beef approx. 250 g",
+        main_5_desc: "Iberian pork shoulder",
+        main_6_desc: "Beef tartare, fries, salad",
+        dessert_label: "Desserts",
+        dessert_desc: "Warm apple tart with almond yogurt ice cream",
+        dessert_allergens: "Allergens: gluten, tree nuts, dairy",
+        call_cta: "📞 Call: 04 94 00 00 00",
+        address_text: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
+        route_cta: "🧭 Directions"
+      },
+      it: {
+        nav_home: "Home",
+        nav_menu: "Carta del ristorante",
+        nav_book: "Prenota un tavolo",
+        nav_reviews: "Recensioni",
+        title: "Carta del ristorante",
+        allergens: "Allergeni: chiedete al nostro staff per i dettagli sui piatti del giorno.",
+        starter_label: "Antipasti",
+        starter_1_desc: "Ceviche di orata",
+        starter_2_desc: "Ceviche (porzione piatto)",
+        starter_3_desc: "Involtini primavera al pollo",
+        starter_4_desc: "Pannocchia di mais alla griglia",
+        starter_5_desc: "Insalata Caesar",
+        starter_6_desc: "Insalata di caprino arrosto",
+        starter_7_desc: "Insalata italiana",
+        main_label: "Secondi",
+        main_1_desc: "Burger fatto in casa, patatine, insalata",
+        main_2_desc: "Trancio di merluzzo arrosto in crosta di parmigiano",
+        main_3_desc: "Gamberoni selvatici alla piastra",
+        main_4_desc: "Taglio del macellaio circa 250 g",
+        main_5_desc: "Spalla di maiale iberico",
+        main_6_desc: "Tartare di manzo, patatine, insalata",
+        dessert_label: "Dolci",
+        dessert_desc: "Crostatina tiepida alle mele con gelato allo yogurt e mandorle",
+        dessert_allergens: "Allergeni: glutine, frutta a guscio, latte",
+        call_cta: "📞 Chiama: 04 94 00 00 00",
+        address_text: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
+        route_cta: "🧭 Indicazioni"
+      },
+      es: {
+        nav_home: "Inicio",
+        nav_menu: "Carta del restaurante",
+        nav_book: "Reservar mesa",
+        nav_reviews: "Opiniones",
+        title: "Carta del restaurante",
+        allergens: "Alérgenos: consulte con nuestro equipo para conocer el detalle de los platos del día.",
+        starter_label: "Entrantes",
+        starter_1_desc: "Ceviche de dorada",
+        starter_2_desc: "Ceviche (versión plato)",
+        starter_3_desc: "Rollitos de pollo",
+        starter_4_desc: "Mazorca de maíz a la brasa",
+        starter_5_desc: "Ensalada César",
+        starter_6_desc: "Ensalada de cabra asada",
+        starter_7_desc: "Ensalada italiana",
+        main_label: "Platos principales",
+        main_1_desc: "Hamburguesa casera, patatas fritas, ensalada",
+        main_2_desc: "Lomo de bacalao asado en costra de parmesano",
+        main_3_desc: "Gambones salvajes a la plancha",
+        main_4_desc: "Corte de carnicería de ternera aprox. 250 g",
+        main_5_desc: "Paleta de cerdo ibérico",
+        main_6_desc: "Tartar de ternera, patatas fritas, ensalada",
+        dessert_label: "Postres",
+        dessert_desc: "Tarta fina de manzana tibia con helado de yogur y almendras",
+        dessert_allergens: "Allergeni: gluten, frutos secos, lácteos",
+        call_cta: "📞 Llamar: 04 94 00 00 00",
+        address_text: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
+        route_cta: "🧭 Cómo llegar"
+      },
+      de: {
+        nav_home: "Start",
+        nav_menu: "Speisekarte",
+        nav_book: "Tisch reservieren",
+        nav_reviews: "Bewertungen",
+        title: "Speisekarte",
+        allergens: "Allergene: Fragen Sie unser Servicepersonal nach Details zu den heutigen Gerichten.",
+        starter_label: "Vorspeisen",
+        starter_1_desc: "Doraden-Ceviche",
+        starter_2_desc: "Ceviche (Hauptportion)",
+        starter_3_desc: "Hähnchen-Frühlingsrollen",
+        starter_4_desc: "Gegrillter Maiskolben",
+        starter_5_desc: "Caesar Salad",
+        starter_6_desc: "Salat mit gebackenem Ziegenkäse",
+        starter_7_desc: "Italienischer Salat",
+        main_label: "Hauptgänge",
+        main_1_desc: "Hausgemachter Burger, Pommes, Salat",
+        main_2_desc: "Gebratenes Kabeljaufilet in Parmesankruste",
+        main_3_desc: "Wilde Garnelen von der Plancha",
+        main_4_desc: "Rindfleisch vom Metzger ca. 250 g",
+        main_5_desc: "Schulter vom Iberischen Schwein",
+        main_6_desc: "Rindertatar, Pommes, Salat",
+        dessert_label: "Desserts",
+        dessert_desc: "Warme Apfeltarte mit Mandel-Joghurt-Eis",
+        dessert_allergens: "Allergene: Gluten, Schalenfrüchte, Milch",
+        call_cta: "📞 Anrufen: 04 94 00 00 00",
+        address_text: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
+        route_cta: "🧭 Route"
+      }
+    };
+
+    const select = document.getElementById("lang-select");
+
+    function applyLang(lang) {
+      const dict = translations[lang] || translations.fr;
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      localStorage.setItem("bistrot_lang", lang);
+    }
+
+    const savedLang = localStorage.getItem("bistrot_lang") || "fr";
+    select.value = savedLang;
+    applyLang(savedLang);
+    select.addEventListener("change", () => applyLang(select.value));
+  </script>
+</body>
+</html>

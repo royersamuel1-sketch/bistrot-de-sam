@@ -6,43 +6,34 @@
   <title>Réserver une table — Bistrot de Sam</title>
   <style>
     html, body {
-            margin: 0;
-      overflow-x: hidden;
+      min-height: 100%;
+      margin: 0;
     }
 
     html {
       background-image: linear-gradient(
-        rgba(249, 246, 240, 0.24) 0%,
-        rgba(249, 246, 240, 0.16) 55%,
-        rgba(249, 246, 240, 0.32) 100%
+        rgba(249, 246, 240, 0.28) 0%,
+        rgba(249, 246, 240, 0.36) 55%,
+        rgba(249, 246, 240, 0.52) 100%
       ), url("plage.jpeg");
       background-size: cover;
       background-position: center;
-      background-attachment: scroll;
+      background-attachment: fixed;
     }
 
     body {
-      color: #111111;
+      color: #0b0b0b;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      line-height: 1.6;
-      text-shadow:
-        0 1px 2px rgba(255, 255, 255, 0.98),
-        0 0 14px rgba(249, 246, 240, 0.95);
+      box-sizing: border-box;
+      overflow-x: hidden;
     }
 
     .actions {
-      position: fixed;
-      top: 26px;
-      left: 50%;
-      transform: translateX(-50%);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 18px;
-      flex-wrap: nowrap;
-      z-index: 10;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .nav-cta {
@@ -52,12 +43,9 @@
       background-color: #7c3d10;
       border: 1px solid #5c2b0a;
       border-radius: 999px;
-      padding: 10px 24px;
       font-family: Arial, sans-serif;
-      font-size: 1.04rem;
       font-weight: 700;
       letter-spacing: 0.02em;
-      text-shadow: none;
       box-shadow: 0 4px 14px rgba(17, 17, 17, 0.22);
       transition: background-color 0.25s ease, transform 0.2s ease;
     }
@@ -68,133 +56,243 @@
     }
 
     .lang-switch {
-      position: fixed;
-      top: 26px;
-      right: 28px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       white-space: nowrap;
-      background-color: rgba(249, 246, 240, 0.94);
+      background-color: rgba(249, 246, 240, 0.95);
       border: 1px solid #7c3d10;
       border-radius: 999px;
-      padding: 8px 14px;
       font-family: Arial, sans-serif;
-      font-size: 1rem;
       font-weight: 700;
       color: #111111;
-      text-shadow: none;
       box-shadow: 0 4px 16px rgba(17, 17, 17, 0.22);
-      z-index: 11;
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
-
-    .lang-switch:hover {
-      background-color: #ffffff;
-      transform: translateY(-1px);
     }
 
     .lang-switch select {
       border: none;
       background: transparent;
       font-family: Arial, sans-serif;
-      font-size: 1rem;
       font-weight: 700;
       color: #111111;
       cursor: pointer;
       outline: none;
     }
 
-    main {
-      position: fixed;
-      top: 53%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: min(560px, calc(100% - 48px));
-      padding: 30px 36px;
-      background-color: rgba(249, 246, 240, 0.74);
-      border-radius: 16px;
-      box-shadow: 0 8px 28px rgba(17, 17, 17, 0.18);
+    .booking-card {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      background: rgba(249, 246, 240, 0.94);
+      border: 1px solid rgba(124, 61, 16, 0.35);
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(17, 17, 17, 0.18);
+      box-sizing: border-box;
       text-align: center;
     }
 
     h1 {
-      text-align: center;
+      margin: 0 0 8px;
       font-style: italic;
-      font-size: 3rem;
-      font-weight: 700;
-      margin: 0 0 20px;
-      color: #111111;
+      font-weight: 900;
+      color: #0b0b0b;
+    }
+
+    .subtitle {
+      margin: 0 0 22px;
+      font-family: Arial, sans-serif;
+      font-size: 0.98rem;
+      color: #2b2b2b;
     }
 
     form {
       display: grid;
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
       text-align: left;
-      text-shadow: none;
     }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
     }
 
     label {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 1.02rem;
+      font-family: Arial, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
       color: #111111;
     }
 
-    input, select {
+    input, select, textarea {
       width: 100%;
       box-sizing: border-box;
-      padding: 10px 14px;
-      font-size: 1rem;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid #9a8d7e;
+      background: #ffffff;
       font-family: Arial, sans-serif;
-      border-radius: 8px;
-      border: 1px solid #7c3d10;
-      background-color: rgba(255, 255, 255, 0.95);
+      font-size: 0.98rem;
+      color: #111111;
     }
 
-    button {
-      margin-top: 8px;
-      padding: 12px 20px;
-      font-size: 1.08rem;
-      font-family: Arial, sans-serif;
-      font-weight: 700;
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      grid-column: 1 / -1;
+      margin-top: 6px;
+      padding: 13px 22px;
+      border: none;
       border-radius: 999px;
-      border: 1px solid #5c2b0a;
-      background-color: #7c3d10;
+      background: #7c3d10;
       color: #ffffff;
+      font-family: Arial, sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(17, 17, 17, 0.2);
-      transition: background-color 0.25s ease, transform 0.2s ease;
+      box-shadow: 0 6px 18px rgba(17, 17, 17, 0.22);
     }
 
-    button:hover {
-      background-color: #5c2b0a;
-      transform: translateY(-1px);
+    .submit-btn:hover {
+      background: #5c2b0a;
     }
 
     .confirmation {
       display: none;
-      margin-top: 18px;
-      padding: 14px 18px;
-      border-radius: 10px;
-      border: 1px solid #7c3d10;
-      background-color: rgba(255, 255, 255, 0.92);
-      color: #111111;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.05rem;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #e9f5ec;
+      border: 1px solid #2e7d46;
+      color: #184d28;
+      font-family: Arial, sans-serif;
+      font-size: 0.95rem;
       font-weight: 700;
-      text-align: left;
-      text-shadow: none;
+      text-align: center;
     }
 
-    .confirmation.visible {
-      display: block;
+    .contact-bar {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #7c3d10;
+      color: #111111;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    /* Rendu ordinateur */
+    @media (min-width: 601px) {
+      body {
+        padding: 96px 24px 48px;
+      }
+
+      .actions {
+        position: fixed;
+        top: 26px;
+        left: 50%;
+        transform: translateX(-50%);
+        flex-wrap: nowrap;
+        z-index: 10;
+      }
+
+      .nav-cta {
+        padding: 10px 24px;
+        font-size: 1.06rem;
+      }
+
+      .lang-switch {
+        position: fixed;
+        top: 26px;
+        right: 28px;
+        padding: 8px 14px;
+        font-size: 1rem;
+        z-index: 11;
+      }
+
+      .booking-card {
+        padding: 34px 36px;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+      }
+    }
+
+    /* Rendu mobile */
+    @media (max-width: 600px) {
+      html {
+        background-attachment: scroll;
+      }
+
+      body {
+        padding: 14px 12px 36px;
+      }
+
+      .lang-switch {
+        display: flex;
+        width: fit-content;
+        margin: 0 auto 10px;
+        padding: 6px 12px;
+        font-size: 0.92rem;
+      }
+
+      .actions {
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .nav-cta {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+      }
+
+      .booking-card {
+        padding: 22px 16px;
+        border-radius: 16px;
+      }
+
+      h1 {
+        font-size: 1.85rem;
+      }
+
+      form {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-bar {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .contact-item {
+        width: 100%;
+        max-width: 340px;
+        justify-content: center;
+        box-sizing: border-box;
+      }
     }
   </style>
 </head>
@@ -216,45 +314,63 @@
     </select>
   </div>
 
-  <main>
+  <main class="booking-card">
     <h1 data-i18n="title">Réserver une table</h1>
-    <form id="reservation-form">
-      <div>
-        <label for="nom" data-i18n="name_label">Nom</label>
-        <input id="nom" name="nom" type="text" required>
+    <p class="subtitle" data-i18n="subtitle">Choisissez votre date, l’horaire et le nombre de convives.</p>
+
+    <form id="booking-form">
+      <div class="field">
+        <label for="name" data-i18n="label_name">Nom complet</label>
+        <input id="name" name="name" type="text" required>
       </div>
 
-      <div>
-        <label for="telephone" data-i18n="phone_label">Numéro de téléphone</label>
-        <input id="telephone" name="telephone" type="tel" placeholder="06 12 34 56 78" required>
+      <div class="field">
+        <label for="phone" data-i18n="label_phone">Téléphone</label>
+        <input id="phone" name="phone" type="tel" required>
       </div>
 
-      <div class="row-2">
-        <div>
-          <label for="date" data-i18n="date_label">Date</label>
-          <input id="date" name="date" type="date" required>
-        </div>
-
-        <div>
-          <label for="heure" data-i18n="time_label">Heure</label>
-          <select id="heure" name="heure" required>
-            <option value="12:30" data-i18n="slot_lunch_1">12h30 (Déjeuner)</option>
-            <option value="13:30" data-i18n="slot_lunch_2">13h30 (Déjeuner)</option>
-            <option value="19:30" data-i18n="slot_dinner_1">19h30 (Dîner)</option>
-            <option value="20:30" data-i18n="slot_dinner_2">20h30 (Dîner)</option>
-          </select>
-        </div>
+      <div class="field">
+        <label for="date" data-i18n="label_date">Date</label>
+        <input id="date" name="date" type="date" required>
       </div>
 
-      <div>
-        <label for="personnes" data-i18n="guests_label">Nombre de personnes</label>
-        <input id="personnes" name="personnes" type="number" min="1" value="2" required>
+      <div class="field">
+        <label for="guests" data-i18n="label_guests">Personnes</label>
+        <select id="guests" name="guests">
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4" selected>4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="8">8</option>
+        </select>
       </div>
 
-      <button type="submit" data-i18n="submit_btn">Confirmer la demande</button>
+      <div class="field full">
+        <label for="service" data-i18n="label_service">Service</label>
+        <select id="service" name="service">
+          <option value="12:15" data-i18n="opt_lunch_1">Déjeuner — 12h15</option>
+          <option value="13:30" data-i18n="opt_lunch_2">Déjeuner — 13h30</option>
+          <option value="19:30" data-i18n="opt_dinner_1">Dîner — 19h30</option>
+          <option value="21:00" data-i18n="opt_dinner_2">Dîner — 21h00</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <label for="notes" data-i18n="label_notes">Allergies ou demande particulière</label>
+        <textarea id="notes" name="notes"></textarea>
+      </div>
+
+      <button class="submit-btn" type="submit" data-i18n="submit">Confirmer la demande</button>
     </form>
 
-    <div id="confirmation" class="confirmation" role="status" aria-live="polite"></div>
+    <div class="confirmation" id="confirmation" role="status"></div>
+
+    <div class="contact-bar" aria-label="Contact et accès">
+      <a class="contact-item" href="tel:+33494000000" data-i18n="call_cta">📞 Appeler : 04 94 00 00 00</a>
+      <span class="contact-item" data-i18n="address_text">📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer</span>
+      <a class="contact-item" href="https://www.google.com/maps/search/?api=1&query=12+Quai+des+Pecheurs+83240+Cavalaire-sur-Mer" target="_blank" rel="noopener" data-i18n="route_cta">🧭 Itinéraire</a>
+    </div>
   </main>
 
   <script>
@@ -264,148 +380,144 @@
         nav_book: "Réserver une table",
         nav_reviews: "Avis",
         title: "Réserver une table",
-        name_label: "Nom",
-        phone_label: "Numéro de téléphone",
-        date_label: "Date",
-        time_label: "Heure",
-        slot_lunch_1: "12h30 (Déjeuner)",
-        slot_lunch_2: "13h30 (Déjeuner)",
-        slot_dinner_1: "19h30 (Dîner)",
-        slot_dinner_2: "20h30 (Dîner)",
-        guests_label: "Nombre de personnes",
-        submit_btn: "Confirmer la demande",
-        locale: "fr-FR",
-        confirm: (nom, personnes, dateFormatee, heure, tel) =>
-          `Merci ${nom}. Votre demande pour ${personnes} personne(s) le ${dateFormatee} à ${heure} a bien été enregistrée. Nous vous contacterons au ${tel} si besoin.`
+        subtitle: "Choisissez votre date, l’horaire et le nombre de convives.",
+        label_name: "Nom complet",
+        label_phone: "Téléphone",
+        label_date: "Date",
+        label_guests: "Personnes",
+        label_service: "Service",
+        opt_lunch_1: "Déjeuner — 12h15",
+        opt_lunch_2: "Déjeuner — 13h30",
+        opt_dinner_1: "Dîner — 19h30",
+        opt_dinner_2: "Dîner — 21h00",
+        label_notes: "Allergies ou demande particulière",
+        submit: "Confirmer la demande",
+        confirm_prefix: "Demande enregistrée pour",
+        call_cta: "📞 Appeler : 04 94 00 00 00",
+        address_text: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
+        route_cta: "🧭 Itinéraire"
       },
       en: {
         nav_home: "Home & Menu",
         nav_book: "Book a table",
         nav_reviews: "Reviews",
         title: "Book a table",
-        name_label: "Name",
-        phone_label: "Phone number",
-        date_label: "Date",
-        time_label: "Time",
-        slot_lunch_1: "12:30 (Lunch)",
-        slot_lunch_2: "13:30 (Lunch)",
-        slot_dinner_1: "19:30 (Dinner)",
-        slot_dinner_2: "20:30 (Dinner)",
-        guests_label: "Number of guests",
-        submit_btn: "Confirm request",
-        locale: "en-GB",
-        confirm: (nom, personnes, dateFormatee, heure, tel) =>
-          `Thank you ${nom}. Your request for ${personnes} guest(s) on ${dateFormatee} at ${heure} has been recorded. We will contact you at ${tel} if needed.`
+        subtitle: "Choose your date, time slot, and party size.",
+        label_name: "Full name",
+        label_phone: "Phone",
+        label_date: "Date",
+        label_guests: "Guests",
+        label_service: "Seating",
+        opt_lunch_1: "Lunch — 12:15 PM",
+        opt_lunch_2: "Lunch — 1:30 PM",
+        opt_dinner_1: "Dinner — 7:30 PM",
+        opt_dinner_2: "Dinner — 9:00 PM",
+        label_notes: "Allergies or special requests",
+        submit: "Confirm request",
+        confirm_prefix: "Request noted for",
+        call_cta: "📞 Call: 04 94 00 00 00",
+        address_text: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
+        route_cta: "🧭 Directions"
       },
       it: {
         nav_home: "Home & Menu",
         nav_book: "Prenota un tavolo",
         nav_reviews: "Recensioni",
         title: "Prenota un tavolo",
-        name_label: "Nome",
-        phone_label: "Numero di telefono",
-        date_label: "Data",
-        time_label: "Ora",
-        slot_lunch_1: "12:30 (Pranzo)",
-        slot_lunch_2: "13:30 (Pranzo)",
-        slot_dinner_1: "19:30 (Cena)",
-        slot_dinner_2: "20:30 (Cena)",
-        guests_label: "Numero di persone",
-        submit_btn: "Conferma richiesta",
-        locale: "it-IT",
-        confirm: (nom, personnes, dateFormatee, heure, tel) =>
-          `Grazie ${nom}. La richiesta per ${personnes} persona/e il ${dateFormatee} alle ${heure} è stata registrata. Ti contatteremo al ${tel} se necessario.`
+        subtitle: "Scegli data, orario e numero di ospiti.",
+        label_name: "Nome completo",
+        label_phone: "Telefono",
+        label_date: "Data",
+        label_guests: "Ospiti",
+        label_service: "Turno",
+        opt_lunch_1: "Pranzo — 12:15",
+        opt_lunch_2: "Pranzo — 13:30",
+        opt_dinner_1: "Cena — 19:30",
+        opt_dinner_2: "Cena — 21:00",
+        label_notes: "Allergie o richieste particolari",
+        submit: "Conferma richiesta",
+        confirm_prefix: "Richiesta registrata per",
+        call_cta: "📞 Chiama: 04 94 00 00 00",
+        address_text: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
+        route_cta: "🧭 Indicazioni"
       },
       es: {
         nav_home: "Inicio y Menú",
         nav_book: "Reservar mesa",
         nav_reviews: "Opiniones",
         title: "Reservar mesa",
-        name_label: "Nombre",
-        phone_label: "Número de teléfono",
-        date_label: "Fecha",
-        time_label: "Hora",
-        slot_lunch_1: "12:30 (Comida)",
-        slot_lunch_2: "13:30 (Comida)",
-        slot_dinner_1: "19:30 (Cena)",
-        slot_dinner_2: "20:30 (Cena)",
-        guests_label: "Número de personas",
-        submit_btn: "Confirmar solicitud",
-        locale: "es-ES",
-        confirm: (nom, personnes, dateFormatee, heure, tel) =>
-          `Gracias ${nom}. Tu solicitud para ${personnes} persona(s) el ${dateFormatee} a las ${heure} se ha registrado. Te contactaremos al ${tel} si es necesario.`
+        subtitle: "Elige la fecha, el horario y el número de personas.",
+        label_name: "Nombre completo",
+        label_phone: "Teléfono",
+        label_date: "Fecha",
+        label_guests: "Personas",
+        label_service: "Turno",
+        opt_lunch_1: "Comida — 12:15",
+        opt_lunch_2: "Comida — 13:30",
+        opt_dinner_1: "Cena — 19:30",
+        opt_dinner_2: "Cena — 21:00",
+        label_notes: "Alergias o peticiones especiales",
+        submit: "Confirmar solicitud",
+        confirm_prefix: "Solicitud registrada para",
+        call_cta: "📞 Llamar: 04 94 00 00 00",
+        address_text: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
+        route_cta: "🧭 Cómo llegar"
       },
       de: {
         nav_home: "Start & Menü",
         nav_book: "Tisch reservieren",
         nav_reviews: "Bewertungen",
         title: "Tisch reservieren",
-        name_label: "Name",
-        phone_label: "Telefonnummer",
-        date_label: "Datum",
-        time_label: "Uhrzeit",
-        slot_lunch_1: "12:30 (Mittagessen)",
-        slot_lunch_2: "13:30 (Mittagessen)",
-        slot_dinner_1: "19:30 (Abendessen)",
-        slot_dinner_2: "20:30 (Abendessen)",
-        guests_label: "Anzahl der Gäste",
-        submit_btn: "Anfrage bestätigen",
-        locale: "de-DE",
-        confirm: (nom, personnes, dateFormatee, heure, tel) =>
-          `Vielen Dank, ${nom}. Ihre Anfrage für ${personnes} Person(en) am ${dateFormatee} um ${heure} wurde erfasst. Bei Bedarf melden wir uns unter ${tel}.`
+        subtitle: "Wählen Sie Datum, Uhrzeit und Gästezahl.",
+        label_name: "Vollständiger Name",
+        label_phone: "Telefon",
+        label_date: "Datum",
+        label_guests: "Personen",
+        label_service: "Service",
+        opt_lunch_1: "Mittagessen — 12:15",
+        opt_lunch_2: "Mittagessen — 13:30",
+        opt_dinner_1: "Abendessen — 19:30",
+        opt_dinner_2: "Abendessen — 21:00",
+        label_notes: "Allergien oder besondere Wünsche",
+        submit: "Anfrage senden",
+        confirm_prefix: "Anfrage notiert für",
+        call_cta: "📞 Anrufen: 04 94 00 00 00",
+        address_text: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
+        route_cta: "🧭 Route"
       }
     };
 
     const select = document.getElementById("lang-select");
-    let currentLang = localStorage.getItem("bistrot_lang") || "fr";
+    const form = document.getElementById("booking-form");
+    const confirmation = document.getElementById("confirmation");
 
     function applyLang(lang) {
-      currentLang = translations[lang] ? lang : "fr";
-      const dict = translations[currentLang];
-      document.documentElement.lang = currentLang;
+      const dict = translations[lang] || translations.fr;
+      document.documentElement.lang = lang;
 
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
         if (dict[key]) el.textContent = dict[key];
       });
 
-      localStorage.setItem("bistrot_lang", currentLang);
+      localStorage.setItem("bistrot_lang", lang);
     }
 
-    select.value = currentLang;
-    applyLang(currentLang);
+    const savedLang = localStorage.getItem("bistrot_lang") || "fr";
+    select.value = savedLang;
+    applyLang(savedLang);
     select.addEventListener("change", () => applyLang(select.value));
 
-    const form = document.getElementById("reservation-form");
-    const confirmation = document.getElementById("confirmation");
-    const dateInput = document.getElementById("date");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const dict = translations[select.value] || translations.fr;
+      const name = document.getElementById("name").value.trim();
+      const date = document.getElementById("date").value;
+      const service = document.getElementById("service").value;
+      const guests = document.getElementById("guests").value;
 
-    const aujourdHui = new Date().toISOString().split("T")[0];
-    dateInput.min = aujourdHui;
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      const dict = translations[currentLang] || translations.fr;
-      const nom = document.getElementById("nom").value.trim();
-      const telephone = document.getElementById("telephone").value.trim();
-      const dateValeur = dateInput.value;
-      const heureValeur = document.getElementById("heure").value;
-      const personnes = document.getElementById("personnes").value;
-
-      const dateFormatee = dateValeur
-        ? new Date(`${dateValeur}T${heureValeur}`).toLocaleDateString(dict.locale, {
-            weekday: "long",
-            day: "numeric",
-            month: "long",
-            year: "numeric"
-          })
-        : "";
-
-      confirmation.textContent = dict.confirm(nom, personnes, dateFormatee, heureValeur, telephone);
-      confirmation.classList.add("visible");
-      form.reset();
-      dateInput.min = aujourdHui;
+      confirmation.style.display = "block";
+      confirmation.textContent = `${dict.confirm_prefix} ${name} — ${guests} pers., ${date} à ${service}.`;
     });
   </script>
 </body>
