@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suggestions du jour — Bistrot de Sam</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    html {
+      position: relative;
+      background-color: #f9f6f0;
+    }
+
+    html::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(255, 252, 247, 0.45) 0%,
+          rgba(255, 250, 242, 0.35) 50%,
+          rgba(249, 246, 240, 0.50) 100%
+        ),
+        url("plage.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+
+    body {
+      color: #050505;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 900;
+      text-shadow:
+        0 1px 0 rgba(255, 255, 255, 1),
+        -1px -1px 0 rgba(255, 255, 255, 0.9),
+        1px -1px 0 rgba(255, 255, 255, 0.9),
+        0 0 14px rgba(255, 255, 255, 1),
+        0 0 30px rgba(249, 246, 240, 0.98);
+    }
+
+    .nav-cta {
+      text-decoration: none;
+      white-space: nowrap;
+      color: #ffffff;
+      background-color: #7c3d10;
+      border: 1px solid #5c2b0a;
+      border-radius: 999px;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-shadow: none;
+      box-shadow: 0 4px 14px rgba(17, 17, 17, 0.22);
+      transition: background-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .nav-cta:hover,
+    .nav-cta[aria-current="page"] {
+      background-color: #5c2b0a;
+      transform: translateY(-1px);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      background-color: rgba(249, 246, 240, 0.94);
+      border: 1px solid #7c3d10;
+      border-radius: 999px;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      color: #111111;
+      text-shadow: none;
+      box-shadow: 0 4px 16px rgba(17, 17, 17, 0.22);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .lang-switch:hover {
+      background-color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .lang-switch select {
+      border: none;
+      background: transparent;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      color: #111111;
+      cursor: pointer;
+      outline: none;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px 56px;
+      text-align: center;
+    }
+
+    h1 {
+      font-style: italic;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+      color: #050505;
+      margin: 0 0 16px;
+    }
+
+    .sous-titre {
+      max-width: 860px;
+      margin: 0 auto 42px;
+      font-style: italic;
+      font-weight: 900;
+      font-size: 1.34rem;
+      line-height: 1.55;
+      color: #050505;
+    }
+
+    .suggestions-grille {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 36px;
+      margin: 0 auto;
+      text-align: left;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+
+    .suggestion-bloc {
+      background: rgba(255, 255, 255, 0.42);
+      border: 1px solid rgba(124, 61, 16, 0.25);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: 0 6px 20px rgba(17, 17, 17, 0.06);
+    }
+
+    .suggestion-bloc h2 {
+      margin: 0 0 14px;
+      font-size: 1.5rem;
+      font-style: normal;
+      color: #050505;
+      text-align: center;
+      text-decoration: underline;
+      text-decoration-thickness: 2.5px;
+      text-decoration-color: #7c3d10;
+      text-underline-offset: 5px;
+    }
+
+    .suggestion-item {
+      margin: 0 0 14px;
+    }
+
+    .suggestion-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .suggestion-nom {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size
