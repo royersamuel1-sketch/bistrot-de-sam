@@ -168,4 +168,288 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
-      font-size
+      font-size: 1.24rem;
+      font-style: normal;
+      color: #050505;
+      margin: 0 0 4px;
+    }
+
+    .suggestion-prix {
+      color: #7c3d10;
+      white-space: nowrap;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .suggestion-desc {
+      margin: 0;
+      font-size: 1.08rem;
+      font-style: italic;
+      line-height: 1.5;
+      color: #2b211a;
+    }
+
+    .contact-bar {
+      margin-top: 64px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      text-shadow: none;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(249, 246, 240, 0.94);
+      border: 1px solid #7c3d10;
+      color: #111111;
+      text-decoration: none;
+      box-shadow: 0 3px 12px rgba(17, 17, 17, 0.16);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    a.contact-item:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    @media (min-width: 601px) {
+      body {
+        padding-top: 92px;
+      }
+
+      .actions {
+        position: fixed;
+        top: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        z-index: 10;
+      }
+
+      .lang-switch {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        z-index: 11;
+        padding: 6px 12px;
+      }
+
+      .nav-cta {
+        padding: 9px 15px;
+        font-size: 0.92rem;
+      }
+
+      main {
+        margin-top: 10vh;
+      }
+
+      h1 {
+        font-size: 3.7rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      html, body {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 14px 12px 36px;
+        box-sizing: border-box;
+      }
+
+      .actions {
+        order: 1;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .lang-switch {
+        order: 2;
+        margin-bottom: 18px;
+        padding: 6px 12px;
+        font-size: 0.92rem;
+        text-shadow: none;
+      }
+
+      .nav-cta {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+        text-shadow: none;
+      }
+
+      main {
+        order: 3;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0 4px;
+      }
+
+      h1 {
+        font-size: 2.6rem;
+      }
+
+      .sous-titre {
+        font-size: 1.15rem;
+      }
+
+      .suggestions-grille {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .suggestion-bloc h2 {
+        font-size: 1.35rem;
+      }
+
+      .suggestion-nom {
+        font-size: 1.14rem;
+      }
+
+      .suggestion-desc {
+        font-size: 1.02rem;
+      }
+
+      .contact-bar {
+        margin-top: 36px;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .contact-item {
+        width: 100%;
+        max-width: 340px;
+        justify-content: center;
+        box-sizing: border-box;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="actions" aria-label="Navigation principale">
+    <a class="nav-cta" href="index.html" data-i18n="nav_home">Accueil</a>
+    <a class="nav-cta" href="carte.html" data-i18n="nav_menu">Carte du restaurant</a>
+    <a class="nav-cta" href="suggestions-jour.html" aria-current="page" data-i18n="nav_suggestions">Suggestions du jour</a>
+    <a class="nav-cta" href="les-soirees.html" data-i18n="nav_evenings">Les soirées</a>
+    <a class="nav-cta" href="reservation.html" data-i18n="nav_book">Réserver une table</a>
+    <a class="nav-cta" href="avis.html" data-i18n="nav_reviews">Avis</a>
+  </nav>
+
+  <div class="lang-switch" aria-label="Langue">
+    <span aria-hidden="true">🌐</span>
+    <select id="lang-select">
+      <option value="fr">FR</option>
+      <option value="en">EN</option>
+      <option value="it">IT</option>
+      <option value="es">ES</option>
+      <option value="de">DE</option>
+    </select>
+  </div>
+
+  <main>
+    <h1 data-i18n="title">Suggestions du jour</h1>
+    <p class="sous-titre" data-i18n="subtitle">Découvrez l'ardoise fraîche du Bistrot de Sam : des produits de saison, une cuisine méditerranéenne faite maison et des tapas à partager face à la baie.</p>
+
+    <section class="suggestions-grille" aria-label="Suggestions du jour">
+      <article class="suggestion-bloc">
+        <h2 data-i18n="tapas_title">Suggestion tapas du jour</h2>
+        <div class="suggestion-item">
+          <div class="suggestion-nom">
+            <span data-i18n="tapas1_name">Panisses croustillantes de Marseille</span>
+            <span class="suggestion-prix">8 €</span>
+          </div>
+          <p class="suggestion-desc" data-i18n="tapas1_desc">Servies chaudes avec une sauce aïoli maison légèrement citronnée.</p>
+        </div>
+        <div class="suggestion-item">
+          <div class="suggestion-nom">
+            <span data-i18n="tapas2_name">Calamars à la plancha &amp; persillade</span>
+            <span class="suggestion-prix">12 €</span>
+          </div>
+          <p class="suggestion-desc" data-i18n="tapas2_desc">Saisis à l'ail et au persil frais, accompagnés d'un quartier de citron jaune.</p>
+        </div>
+        <div class="suggestion-item">
+          <div class="suggestion-nom">
+            <span data-i18n="tapas3_name">Trio de tapenades &amp; pain grillé</span>
+            <span class="suggestion-prix">9 €</span>
+          </div>
+          <p class="suggestion-desc" data-i18n="tapas3_desc">Olives noires, olives vertes aux amandes et caviar d'aubergine fumé.</p>
+        </div>
+      </article>
+
+      <article class="suggestion-bloc">
+        <h2 data-i18n="entree_title">Suggestion entrée</h2>
+        <div class="suggestion-item">
+          <div class="suggestion-nom">
+            <span data-i18n="entree1_name">Carpaccio de daurade royale</span>
+            <span class="suggestion-prix">14 €</span>
+          </div>
+          <p class="suggestion-desc" data-i18n="entree1_desc">Huile d'olive citronnée, zeste de combava, câpres croustillantes et herbes fraîches du jardin.</p>
+        </div>
+        <div class="suggestion-item">
+          <div class="suggestion-nom">
+            <span data-i18n="entree2_name">Burrata crémeuse &amp; tomates anciennes</span>
+            <span class="suggestion-prix">13 €</span>
+          </div>
+          <p class="suggestion-desc" data-i18n="entree2_desc">Pesto maison au basilic, pignons de pin torréfiés et filet de vinaigre balsamique vieilli.</p>
+        </div>
+      </article>
+
+      <article class="suggestion-bloc">
+        <h2 data-i18n="plat_title">Plat du jour</h2>
+        <div class="suggestion-item">
+          <div class="suggestion-nom">
+            <span data-i18n="plat1_name">Pavé de loup grillé au thym citron</span>
+            <span class="suggestion-prix">24 €</span>
+          </div>
+          <p class="suggestion-desc" data-i18n="plat1_desc">Purée maison à l'huile d'olive vierge, légumes glacés de saison et sauce vierge.</p>
+        </div>
+        <div class="suggestion-item">
+          <div class="suggestion-nom">
+            <span data-i18n="plat2_name">Souris d'agneau confite 7 heures</span>
+            <span class="suggestion-prix">25 €</span>
+          </div>
+          <p class="suggestion-desc" data-i18n="plat2_desc">Jus corsé au romarin, polenta crémeuse au parmesan et éclats d'ail doux.</p>
+        </div>
+      </article>
+
+      <article class="suggestion-bloc">
+        <h2 data-i18n="dessert_title">Dessert du jour</h2>
+        <div class="suggestion-item">
+          <div class="suggestion-nom">
+            <span data-i18n="dessert1_name">Tartelette fine aux figues rôties</span>
+            <span class="suggestion-prix">9 €</span>
+          </div>
+          <p class="suggestion-desc" data-i18n="dessert1_desc">Miel de lavande de Provence, pâte sablée maison et glace artisanale à la vanille.</p>
+        </div>
+        <div class="suggestion-item">
+          <div class="suggestion-nom">
+            <span data-i18n="dessert2_name">Tiramisu revisité au citron de Menton</span>
+            <span class="suggestion-prix">8,50 €</span>
+          </div>
+          <p class="suggestion-desc" data-i18n="dessert2_desc">Crème mascarpone légère, biscuits imbibés au limoncello et zestes confits.</p>
+        </div>
+      </article>
+    </section>
+
+    <div class="contact-bar" aria-label="Contact et accès">
+      <a class="contact-item" href="tel:+33494000000" data-i18n="call_cta">📞 Appeler : 04 94 00 00 00</a>
+      <span class="contact-item" data-i18n="address_text">📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer</span>
+      <a class="contact-item" href="
