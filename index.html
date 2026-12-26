@@ -5,319 +5,323 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bistrot de Sam</title>
   <style>
+    :root {
+      --lagon: #1f6f78;
+      --lagon-profond: #144d54;
+      --sable: #d9b37c;
+      --pin: #2f5d46;
+      --terre: #8a471a;
+      --encre: #102326;
+      --encre-douce: #2a4347;
+    }
+
     html, body {
-      height: 100%;
+      min-height: 100%;
       margin: 0;
+      scroll-behavior: smooth;
+      background: transparent;
     }
 
     html {
-      background-image: linear-gradient(
-        rgba(249, 246, 240, 0.20) 0%,
-        rgba(249, 246, 240, 0.34) 52%,
-        rgba(249, 246, 240, 0.56) 100%
-      ), url("plage.jpeg");
+      position: relative;
+      background-color: #eef3f0;
+    }
+
+    html::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(235, 245, 247, 0.42) 0%,
+          rgba(247, 242, 230, 0.28) 52%,
+          rgba(220, 238, 236, 0.50) 100%
+        ),
+        url("dauphin-plage.jpg");
       background-size: cover;
       background-position: center;
-      background-attachment: fixed;
+      background-repeat: no-repeat;
+      pointer-events: none;
     }
 
     body {
-      color: #050505;
+      color: var(--encre);
       font-family: Georgia, "Times New Roman", serif;
-      font-weight: 900;
-      text-shadow:
-        0 1px 0 rgba(255, 255, 255, 1),
-        0 0 10px rgba(255, 255, 255, 0.98),
-        0 0 24px rgba(249, 246, 240, 0.96);
-    }
-
-    .nav-cta {
-      text-decoration: none;
-      white-space: nowrap;
-      color: #ffffff;
-      background-color: #7c3d10;
-      border: 1px solid #5c2b0a;
-      border-radius: 999px;
-      font-family: Arial, sans-serif;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      text-shadow: none;
-      box-shadow: 0 4px 14px rgba(17, 17, 17, 0.22);
-      transition: background-color 0.25s ease, transform 0.2s ease;
-    }
-
-    .nav-cta:hover {
-      background-color: #5c2b0a;
-      transform: translateY(-1px);
+      padding: 18px 20px 64px;
+      box-sizing: border-box;
     }
 
     .lang-switch {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 21;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      white-space: nowrap;
-      background-color: rgba(249, 246, 240, 0.94);
-      border: 1px solid #7c3d10;
+      padding: 5px 11px;
+      background-color: rgba(247, 245, 238, 0.94);
+      border: 1.5px solid var(--lagon);
       border-radius: 999px;
       font-family: Arial, sans-serif;
+      font-size: 0.88rem;
       font-weight: 700;
-      color: #111111;
-      text-shadow: none;
-      box-shadow: 0 4px 16px rgba(17, 17, 17, 0.22);
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
-
-    .lang-switch:hover {
-      background-color: #ffffff;
-      transform: translateY(-1px);
+      color: var(--lagon-profond);
+      box-shadow: 0 3px 0 rgba(20, 77, 84, 0.2), 0 6px 14px rgba(20, 77, 84, 0.14);
     }
 
     .lang-switch select {
       border: none;
       background: transparent;
       font-family: Arial, sans-serif;
+      font-size: 0.88rem;
       font-weight: 700;
-      color: #111111;
+      color: var(--lagon-profond);
       cursor: pointer;
-      outline: none;
     }
 
-    main {
-      background: none;
-      border: none;
-      box-shadow: none;
-      padding: 0;
+    .hero {
+      max-width: 960px;
+      margin: 4px auto 18px;
       text-align: center;
     }
 
     h1 {
-      text-align: center;
       font-style: italic;
       font-weight: 900;
-      line-height: 1.1;
-      color: #050505;
-      margin: 0 0 12px;
+      font-size: clamp(2.2rem, 4.8vw, 3.3rem);
+      margin: 0 0 8px;
+      color: var(--lagon-profond);
+      text-shadow: 0 2px 20px rgba(255, 255, 255, 0.96);
     }
 
-    .intro {
-      text-align: center;
+    .beach-story {
+      margin: 0 auto;
+      max-width: 920px;
       font-style: italic;
-      font-weight: 900;
-      color: #050505;
-      margin: 0 0 14px;
+      font-weight: 700;
+      font-size: clamp(0.92rem, 1.25vw, 1.03rem);
+      line-height: 1.4;
+      color: var(--encre);
+      text-shadow: 0 1px 14px rgba(255, 255, 255, 0.98);
     }
 
-    .histoire {
-      max-width: 780px;
-      margin: 18px auto 0;
-      padding: 8px 20px;
+    .vertical-flow {
+      max-width: 420px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .page-link {
+      position: relative;
+      display: block;
+      text-decoration: none;
+      color: var(--encre);
+      border-radius: 16px;
+      overflow: hidden;
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-bottom-width: 4px;
+      transition:
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.2s ease;
+    }
+
+    .page-link::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.28) 0%,
+        rgba(255, 255, 255, 0.04) 45%,
+        rgba(0, 0, 0, 0.08) 100%
+      );
+      z-index: 1;
+    }
+
+    .page-link:hover {
+      transform: translateY(-2px) scale(1.012);
+      filter: brightness(1.04);
+    }
+
+    .page-link:active {
+      transform: translateY(1px) scale(0.99);
+      border-bottom-width: 2px;
+    }
+
+    /* 1. Suggestions du jour */
+    .step-card.suggestions-card .page-link {
+      background: linear-gradient(145deg, #27a6b3 0%, #166c75 100%);
+      border-bottom-color: #0c3d42;
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.45), 0 4px 0 #0d454b, 0 8px 16px rgba(12, 61, 66, 0.25);
+      color: #ffffff;
+    }
+    .step-card.suggestions-card .step-title { color: #ffffff; }
+    .step-card.suggestions-card .step-desc { color: #e6fbff; }
+
+    /* 2. Carte du restaurant */
+    .step-card.menu-card .page-link {
+      background: linear-gradient(145deg, #f3c677 0%, #dc9d47 100%);
+      border-bottom-color: #8f5818;
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.6), 0 4px 0 #9b611d, 0 8px 16px rgba(110, 66, 15, 0.22);
+      color: #2b1504;
+    }
+    .step-card.menu-card .step-title { color: #2b1504; }
+    .step-card.menu-card .step-desc { color: #4a260a; }
+
+    /* 3. Carte des vins */
+    .step-card.wine-card .page-link {
+      background: linear-gradient(145deg, #984461 0%, #642239 100%);
+      border-bottom-color: #38101e;
+      box-shadow: inset 0 1.5px 0 rgba(255, 226, 236, 0.45), 0 4px 0 #421424, 0 8px 16px rgba(56, 16, 30, 0.25);
+      color: #fff6f9;
+    }
+    .step-card.wine-card .step-title { color: #ffffff; }
+    .step-card.wine-card .step-desc { color: #f9dbe6; }
+
+    /* 4. Les soirées */
+    .step-card.evenings-card .page-link {
+      background: linear-gradient(145deg, #e06d43 0%, #a83c1b 100%);
+      border-bottom-color: #5e1d0a;
+      box-shadow: inset 0 1.5px 0 rgba(255, 232, 210, 0.5), 0 4px 0 #69220d, 0 8px 16px rgba(94, 29, 10, 0.25);
+      color: #fffaf5;
+    }
+    .step-card.evenings-card .step-title { color: #ffffff; }
+    .step-card.evenings-card .step-desc { color: #ffe7d6; }
+
+    /* 5. Réserver une table */
+    .step-card.booking-card .page-link {
+      background: linear-gradient(145deg, #439b70 0%, #246345 100%);
+      border-bottom-color: #123625;
+      box-shadow: inset 0 1.5px 0 rgba(227, 255, 240, 0.45), 0 4px 0 #16402c, 0 8px 16px rgba(18, 54, 37, 0.25);
+      color: #f4fff9;
+    }
+    .step-card.booking-card .step-title { color: #ffffff; }
+    .step-card.booking-card .step-desc { color: #dcf9ea; }
+
+    /* 6. Avis */
+    .step-card.reviews-card .page-link {
+      background: linear-gradient(145deg, #4b8fd6 0%, #255894 100%);
+      border-bottom-color: #123054;
+      box-shadow: inset 0 1.5px 0 rgba(225, 240, 255, 0.5), 0 4px 0 #163963, 0 8px 16px rgba(18, 48, 84, 0.25);
+      color: #f5faff;
+    }
+    .step-card.reviews-card .step-title { color: #ffffff; }
+    .step-card.reviews-card .step-desc { color: #e0f0ff; }
+
+    /* 7. Notre histoire */
+    .step-card.story-card .page-link {
+      background: linear-gradient(145deg, #7c5ca8 0%, #4e3473 100%);
+      border-bottom-color: #291842;
+      box-shadow: inset 0 1.5px 0 rgba(242, 232, 255, 0.5), 0 4px 0 #331f52, 0 8px 16px rgba(41, 24, 66, 0.25);
+      color: #f8f4ff;
+    }
+    .step-card.story-card .step-title { color: #ffffff; }
+    .step-card.story-card .step-desc { color: #ebe1ff; }
+
+    .page-link img {
+      display: none;
+    }
+
+    .step-card.suggestions-card .page-link img.is-loaded {
+      display: block;
+      width: 100%;
+      height: 76px;
+      object-fit: cover;
+      opacity: 0.9;
+      -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
+      mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
+    }
+
+    .step-body {
+      position: relative;
+      z-index: 2;
+      padding: 11px 16px 12px;
       text-align: center;
-      background: transparent;
-      border: none;
-      border-radius: 0;
-    }
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.28);
     }
 
-   .histoire h2,
-    .histoire p {
-      color: #050505;
-      text-shadow:
-        0 1px 0 rgba(255, 255, 255, 1),
-        0 0 12px rgba(255, 255, 255, 0.98),
-        0 0 28px rgba(249, 246, 240, 0.95);
-    }
+    .step-card.menu-card .step-body {
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
     }
 
-    .histoire p {
-      font-size: 1.05rem;
-      line-height: 1.55;
+    .step-title {
+      margin: 0 0 3px;
+      font-size: 1.16rem;
       font-weight: 900;
-      margin: 0 0 10px;
-      color: #050505;
+      text-align: center;
     }
 
-    .histoire p:last-child {
-      margin-bottom: 0;
+    .step-desc {
+      margin: 0;
+      font-style: italic;
+      font-size: 0.85rem;
+      line-height: 1.3;
+      text-align: center;
     }
 
     .contact-bar {
-      margin-top: 22px;
+      max-width: 980px;
+      margin: 28px auto 0;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       font-family: Arial, sans-serif;
+      font-size: 0.86rem;
       font-weight: 700;
-      text-shadow: none;
     }
 
     .contact-item {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(249, 246, 240, 0.94);
-      border: 1px solid #7c3d10;
-      color: #111111;
+      background: rgba(247, 245, 238, 0.94);
+      border: 1.5px solid var(--lagon);
+      color: var(--lagon-profond);
       text-decoration: none;
-      box-shadow: 0 3px 12px rgba(17, 17, 17, 0.16);
-      transition: background-color 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 3px 0 rgba(20, 77, 84, 0.16), 0 5px 12px rgba(20, 77, 84, 0.12);
+      transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    a.contact-item:hover {
-      background: #ffffff;
-      transform: translateY(-1px);
+    .contact-item:hover {
+      transform: translateY(-2px);
+      background: rgba(244, 233, 212, 0.98);
+      border-color: var(--terre);
     }
 
-    /* Rendu ordinateur */
-    @media (min-width: 601px) {
-      body {
-        padding-top: 92px;
-      }
-
-      .actions {
-        position: fixed;
-        top: 24px;
-        left: 50%;
-        transform: translateX(-50%);
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        z-index: 10;
-      }
-
+    @media (max-width: 640px) {
       .lang-switch {
-        position: fixed;
-        top: 24px;
-        right: 24px;
-        z-index: 11;
-        padding: 6px 12px;
-      }
-
-      .nav-cta {
-        padding: 9px 16px;
-        font-size: 0.95rem;
-      }
-
-      main {
-        margin-top: 28vh;
-      }
-
-      h1 {
-        font-size: 2.8rem;
-      }
-
-      .intro {
-        font-size: 1.2rem;
-      }
-    }
-
-    /* Rendu mobile uniquement (600 px et moins) */
-    @media (max-width: 600px) {
-      html, body {
-        height: auto;
-        min-height: 100%;
-        overflow-x: hidden;
-        overflow-y: auto;
-      }
-
-      html {
-        background-image: linear-gradient(
-          rgba(249, 246, 240, 0.34) 0%,
-          rgba(249, 246, 240, 0.45) 55%,
-          rgba(249, 246, 240, 0.62) 100%
-        ), url("plage.jpeg");
-        background-attachment: scroll;
+        position: static;
+        margin: 0 auto 14px;
       }
 
       body {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        font-size: 1.08rem;
-        line-height: 1.5;
-        padding: 14px 12px 36px;
-        box-sizing: border-box;
-        text-align: center;
+        padding-top: 16px;
       }
 
-      .actions {
-        order: 1;
-        position: static;
-        transform: none;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-items: center;
-        gap: 8px;
-        width: 100%;
-        margin: 0 auto 10px;
-      }
-
-      .lang-switch {
-        order: 2;
-        position: static;
-        display: inline-flex;
-        width: fit-content;
-        margin: 0 auto 18px;
-        padding: 6px 12px;
-        font-size: 0.92rem;
-        text-shadow: none;
-      }
-
-      .lang-switch select {
-        font-size: 0.92rem;
-      }
-
-      .nav-cta {
-        padding: 8px 12px;
-        font-size: 0.85rem;
-        text-shadow: none;
-      }
-
-      main {
-        order: 3;
-        width: 100%;
-        box-sizing: border-box;
-        padding: 8px 4px;
-      }
-
-      h1 {
-        font-size: 2.35rem;
-      }
-
-      .intro {
-        font-size: 1.12rem;
-      }
-
-      .histoire {
-        padding: 12px 14px;
-      }
-
-      .contact-bar {
-        flex-direction: column;
-        align-items: center;
-        font-size: 0.92rem;
-      }
-
-      .contact-item {
-        width: 100%;
-        max-width: 340px;
-        justify-content: center;
-        box-sizing: border-box;
-        text-shadow: none;
+      .vertical-flow {
+        max-width: 100%;
       }
     }
   </style>
 </head>
 <body>
-  <nav class="actions">
-    <a class="nav-cta" href="index.html" data-i18n="nav_home">Accueil &amp; Menu</a>
-    <a class="nav-cta" href="reservation.html" data-i18n="nav_book">Réserver une table</a>
-    <a class="nav-cta" href="avis.html" data-i18n="nav_reviews">Avis</a>
-  </nav>
-
   <div class="lang-switch" aria-label="Langue">
     <span aria-hidden="true">🌐</span>
     <select id="lang-select">
@@ -330,115 +334,216 @@
   </div>
 
   <main>
-    <h1 data-i18n="title">Bistrot de Sam</h1>
+    <section class="hero">
+      <h1 data-i18n="title">Bistrot de Sam</h1>
+      <p class="beach-story" data-i18n="story_text">
+        Née il y a soixante-dix ans au rythme des barques et des étés méditerranéens, cette plage cultive depuis toujours l'art des pauses simples, des pins maritimes et des retrouvailles face au grand bleu.
+      </p>
+    </section>
 
-    <p class="intro" data-i18n="intro">Bienvenue dans notre établissement. Cuisine maison et produits frais.</p>
+    <section class="vertical-flow" aria-label="Parcours vertical des pages">
+      <article class="step-card suggestions-card" id="etape-1">
+        <a class="page-link" href="suggestions_jour.html">
+          <img src="img_suggestions.jpg" alt="" onload="this.classList.add('is-loaded')" onerror="this.remove()">
+          <div class="step-body">
+            <h2 class="step-title" data-i18n="s1_title">Suggestions du jour</h2>
+            <p class="step-desc" data-i18n="s1_desc">Pêche du matin, tapas ensoleillées et assiettes inspirées par la criée de Cavalaire.</p>
+          </div>
+        </a>
+      </article>
 
-    <section class="histoire" aria-labelledby="histoire-titre">
-      <h2 id="histoire-titre" data-i18n="story_title">Notre histoire</h2>
-      <p data-i18n="story_p1">Né d'une passion pour la cuisine méditerranéenne et l'art de recevoir, le Bistrot de Sam a ouvert ses portes face à la baie de Cavalaire-sur-Mer avec une idée simple : proposer une table conviviale les pieds dans le sable.</p>
-      <p data-i18n="story_p2">Chaque jour, notre équipe travaille avec des producteurs et des pêcheurs locaux pour faire vivre des recettes authentiques, transmises de génération en génération et revisitées au fil des saisons.</p>
+      <article class="step-card menu-card">
+        <a class="page-link" href="carte.html">
+          <div class="step-body">
+            <h2 class="step-title" data-i18n="s2_title">Carte du restaurant</h2>
+            <p class="step-desc" data-i18n="s2_desc">Toutes nos assiettes méditerranéennes, boissons et sélections de vins.</p>
+          </div>
+        </a>
+      </article>
+
+      <article class="step-card wine-card">
+        <a class="page-link" href="carte-des-vins.html">
+          <div class="step-body">
+            <h2 class="step-title" data-i18n="s_wines_title">Carte des vins</h2>
+            <p class="step-desc" data-i18n="s_wines_desc">Rosés de Provence, blancs iodés, rouges de caractère et bulles à partager.</p>
+          </div>
+        </a>
+      </article>
+
+      <article class="step-card evenings-card">
+        <a class="page-link" href="soirees.html">
+          <div class="step-body">
+            <h2 class="step-title" data-i18n="s3_title">Les soirées</h2>
+            <p class="step-desc" data-i18n="s3_desc">Ambiance musicale, apéros au coucher du soleil et rendez-vous festifs.</p>
+          </div>
+        </a>
+      </article>
+
+      <article class="step-card booking-card">
+        <a class="page-link" href="reservation.html">
+          <div class="step-body">
+            <h2 class="step-title" data-i18n="s4_title">Réserver une table</h2>
+            <p class="step-desc" data-i18n="s4_desc">Réservez votre table face à l'eau : date, horaire et nombre de convives en un instant.</p>
+          </div>
+        </a>
+      </article>
+
+      <article class="step-card reviews-card">
+        <a class="page-link" href="avis.html">
+          <div class="step-body">
+            <h2 class="step-title" data-i18n="s5_title">Avis</h2>
+            <p class="step-desc" data-i18n="s5_desc">Les retours de nos convives et leurs coups de cœur face à la baie.</p>
+          </div>
+        </a>
+      </article>
+
+      <article class="step-card story-card">
+        <a class="page-link" href="notre-histoire.html">
+          <div class="step-body">
+            <h2 class="step-title" data-i18n="s6_title">Notre histoire</h2>
+            <p class="step-desc" data-i18n="s6_desc">Soixante-dix ans de tradition maritime, de famille et d'art de vivre à Cavalaire.</p>
+          </div>
+        </a>
+      </article>
     </section>
 
     <div class="contact-bar" aria-label="Contact et accès">
-      <a class="contact-item" href="tel:+33494000000" data-i18n="call_cta">📞 Appeler : 04 94 00 00 00</a>
-      <span class="contact-item" data-i18n="address_text">📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer</span>
-      <a class="contact-item" href="https://www.google.com/maps/search/?api=1&query=12+Quai+des+Pecheurs+83240+Cavalaire-sur-Mer" target="_blank" rel="noopener" data-i18n="route_cta">🧭 Itinéraire</a>
+      <a class="contact-item" href="tel:+33494000000" data-i18n="c_phone">📞 Appeler : 04 94 00 00 00</a>
+      <span class="contact-item" data-i18n="c_address">📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer</span>
+      <a class="contact-item" href="mailto:contact@bistrotdesam.fr?subject=Contact%20%E2%80%94%20Bistrot%20de%20Sam" data-i18n="c_email">✉️ Contact : contact@bistrotdesam.fr</a>
+      <a class="contact-item" href="https://www.google.com/maps/search/?api=1&query=12+Quai+des+Pecheurs+83240+Cavalaire-sur-Mer" target="_blank" rel="noopener" data-i18n="c_directions">🧭 Itinéraire</a>
     </div>
   </main>
 
   <script>
     const translations = {
       fr: {
-        nav_home: "Accueil & Menu",
-        nav_book: "Réserver une table",
-        nav_reviews: "Avis",
         title: "Bistrot de Sam",
-        intro: "Bienvenue dans notre établissement. Cuisine maison et produits frais.",
-        story_title: "Notre histoire",
-        story_p1: "Né d'une passion pour la cuisine méditerranéenne et l'art de recevoir, le Bistrot de Sam a ouvert ses portes face à la baie de Cavalaire-sur-Mer avec une idée simple : proposer une table conviviale les pieds dans le sable.",
-        story_p2: "Chaque jour, notre équipe travaille avec des producteurs et des pêcheurs locaux pour faire vivre des recettes authentiques, transmises de génération en génération et revisitées au fil des saisons.",
-        call_cta: "📞 Appeler : 04 94 00 00 00",
-        address_text: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
-        route_cta: "🧭 Itinéraire"
+        story_text: "Née il y a soixante-dix ans au rythme des barques et des étés méditerranéens, cette plage cultive depuis toujours l'art des pauses simples, des pins maritimes et des retrouvailles face au grand bleu.",
+        s1_title: "Suggestions du jour",
+        s1_desc: "Pêche du matin, tapas ensoleillées et assiettes inspirées par la criée de Cavalaire.",
+        s2_title: "Carte du restaurant",
+        s2_desc: "Toutes nos assiettes méditerranéennes, boissons et sélections de vins.",
+        s_wines_title: "Carte des vins",
+        s_wines_desc: "Rosés de Provence, blancs iodés, rouges de caractère et bulles à partager.",
+        s3_title: "Les soirées",
+        s3_desc: "Ambiance musicale, apéros au coucher du soleil et rendez-vous festifs.",
+        s4_title: "Réserver une table",
+        s4_desc: "Réservez votre table face à l'eau : date, horaire et nombre de convives en un instant.",
+        s5_title: "Avis",
+        s5_desc: "Les retours de nos convives et leurs coups de cœur face à la baie.",
+        s6_title: "Notre histoire",
+        s6_desc: "Soixante-dix ans de tradition maritime, de famille et d'art de vivre à Cavalaire.",
+        c_phone: "📞 Appeler : 04 94 00 00 00",
+        c_address: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
+        c_email: "✉️ Contact : contact@bistrotdesam.fr",
+        c_directions: "🧭 Itinéraire"
       },
       en: {
-        nav_home: "Home & Menu",
-        nav_book: "Book a table",
-        nav_reviews: "Reviews",
         title: "Bistrot de Sam",
-        intro: "Welcome to our restaurant. Homemade cuisine and fresh local ingredients.",
-        story_title: "Our Story",
-        story_p1: "Born from a passion for Mediterranean cuisine and warm hospitality, Bistrot de Sam opened its doors facing the bay of Cavalaire-sur-Mer with a simple idea: a welcoming table right by the water.",
-        story_p2: "Every day, our team works with local growers and fishermen to bring authentic recipes to life, passed down through generations and adapted with the seasons.",
-        call_cta: "📞 Call: 04 94 00 00 00",
-        address_text: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
-        route_cta: "🧭 Directions"
+        story_text: "Shaped seventy years ago by fishing boats and Mediterranean summers, this beach has long celebrated unhurried pauses, coastal pines and gatherings by the sea.",
+        s1_title: "Daily Specials",
+        s1_desc: "Morning catch, sunny tapas and plates inspired by Cavalaire's market.",
+        s2_title: "Restaurant Menu",
+        s2_desc: "All our Mediterranean plates, drinks and wine selections.",
+        s_wines_title: "Wine List",
+        s_wines_desc: "Provence rosés, coastal whites, bold reds and sparkling bottles to share.",
+        s3_title: "Evenings",
+        s3_desc: "Live music, sunset drinks and festive gatherings.",
+        s4_title: "Book a table",
+        s4_desc: "Reserve your waterside table: date, time and party size in a moment.",
+        s5_title: "Reviews",
+        s5_desc: "Guest feedback and favorite moments overlooking the bay.",
+        s6_title: "Our Story",
+        s6_desc: "Seventy years of maritime heritage, family warmth and Riviera living.",
+        c_phone: "📞 Call: +33 4 94 00 00 00",
+        c_address: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
+        c_email: "✉️ Contact: contact@bistrotdesam.fr",
+        c_directions: "🧭 Directions"
       },
       it: {
-        nav_home: "Home & Menu",
-        nav_book: "Prenota un tavolo",
-        nav_reviews: "Recensioni",
         title: "Bistrot de Sam",
-        intro: "Benvenuti nel nostro locale. Cucina fatta in casa e prodotti freschi.",
-        story_title: "La nostra storia",
-        story_p1: "Nato dalla passione per la cucina mediterranea e l'arte dell'ospitalità, il Bistrot de Sam ha aperto le sue porte di fronte alla baia di Cavalaire-sur-Mer con un'idea semplice: offrire una tavola accogliente a due passi dal mare.",
-        story_p2: "Ogni giorno il nostro team collabora con produttori e pescatori locali per far vivere ricette autentiche, tramandate di generazione in generazione e rivisitate secondo le stagioni.",
-        call_cta: "📞 Chiama: 04 94 00 00 00",
-        address_text: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
-        route_cta: "🧭 Indicazioni"
+        story_text: "Nata settant'anni fa tra barche ed estati mediterranee, questa spiaggia custodisce il piacere delle soste semplici, dei pini marittimi e degli incontri sul mare.",
+        s1_title: "Suggerimenti del giorno",
+        s1_desc: "Pescato del mattino, tapas soleggiate e piatti ispirati al mercato di Cavalaire.",
+        s2_title: "Carta del ristorante",
+        s2_desc: "Tutti i piatti mediterranei, le bevande e la selezione di vini.",
+        s_wines_title: "Carta dei vini",
+        s_wines_desc: "Rosati di Provenza, bianchi sapidi, rossi di carattere e bollicine.",
+        s3_title: "Le serate",
+        s3_desc: "Musica, aperitivi al tramonto e appuntamenti conviviali.",
+        s4_title: "Prenota un tavolo",
+        s4_desc: "Prenota il tuo tavolo fronte mare: data, ora e ospiti in un attimo.",
+        s5_title: "Recensioni",
+        s5_desc: "I commenti dei nostri ospiti davanti alla baia.",
+        s6_title: "La nostra storia",
+        s6_desc: "Settant'anni di tradizione marinara, famiglia e stile di vita a Cavalaire.",
+        c_phone: "📞 Chiama: 04 94 00 00 00",
+        c_address: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
+        c_email: "✉️ Contatto: contact@bistrotdesam.fr",
+        c_directions: "🧭 Indicazioni"
       },
       es: {
-        nav_home: "Inicio y Menú",
-        nav_book: "Reservar mesa",
-        nav_reviews: "Opiniones",
         title: "Bistrot de Sam",
-        intro: "Bienvenidos a nuestro restaurante. Cocina casera y productos frescos.",
-        story_title: "Nuestra historia",
-        story_p1: "Nacido de la pasión por la cocina mediterránea y la hospitalidad, el Bistrot de Sam abrió sus puertas frente a la bahía de Cavalaire-sur-Mer con una idea sencilla: ofrecer una mesa acogedora junto al mar.",
-        story_p2: "Cada día, nuestro equipo trabaja con productores y pescadores locales para dar vida a recetas auténticas, transmitidas de generación en generación y adaptadas a cada temporada.",
-        call_cta: "📞 Llamar: 04 94 00 00 00",
-        address_text: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
-        route_cta: "🧭 Cómo llegar"
+        story_text: "Forjada hace setenta años al ritmo de las barcas y los veranos mediterráneos, esta playa mantiene viva la sencillez de las sobremesas, los pinos y el mar.",
+        s1_title: "Sugerencias del día",
+        s1_desc: "Pesca de la mañana, tapas soleadas y platos inspirados en la lonja de Cavalaire.",
+        s2_title: "Carta del restaurante",
+        s2_desc: "Todos nuestros platos mediterráneos, bebidas y vinos.",
+        s_wines_title: "Carta de vinos",
+        s_wines_desc: "Rosados de Provenza, blancos salinos, tintos con carácter y espumosos.",
+        s3_title: "Las veladas",
+        s3_desc: "Música, aperitivos al atardecer y noches especiales.",
+        s4_title: "Reservar mesa",
+        s4_desc: "Reserva tu mesa frente al agua: fecha, hora y comensales al instante.",
+        s5_title: "Opiniones",
+        s5_desc: "Lo que opinan nuestros clientes frente a la bahía.",
+        s6_title: "Nuestra historia",
+        s6_desc: "Setenta años de tradición marinera, familia y vida mediterránea en Cavalaire.",
+        c_phone: "📞 Llamar: 04 94 00 00 00",
+        c_address: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
+        c_email: "✉️ Contacto: contact@bistrotdesam.fr",
+        c_directions: "🧭 Ruta"
       },
       de: {
-        nav_home: "Start & Menü",
-        nav_book: "Tisch reservieren",
-        nav_reviews: "Bewertungen",
         title: "Bistrot de Sam",
-        intro: "Willkommen in unserem Restaurant. Hausgemachte Küche und frische Zutaten.",
-        story_title: "Unsere Geschichte",
-        story_p1: "Entstanden aus einer Leidenschaft für mediterrane Küche und Gastfreundschaft, öffnete das Bistrot de Sam seine Türen direkt an der Bucht von Cavalaire-sur-Mer mit einer einfachen Idee: ein gemütlicher Tisch direkt am Meer.",
-        story_p2: "Jeden Tag arbeitet unser Team mit lokalen Erzeugern und Fischern zusammen, um authentische Rezepte zum Leben zu erwecken, die über Generationen weitergegeben und saisonal verfeinert wurden.",
-        call_cta: "📞 Anrufen: 04 94 00 00 00",
-        address_text: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
-        route_cta: "🧭 Route"
+        story_text: "Vor siebzig Jahren im Takt von Fischerbooten und mediterranen Sommern gewachsen, steht dieser Strand für entspannte Stunden, Kiefern und Meerblick.",
+        s1_title: "Tagesempfehlungen",
+        s1_desc: "Fang des Morgens, sonnige Tapas und Gerichte inspiriert von Cavalaire.",
+        s2_title: "Speisekarte",
+        s2_desc: "Mediterrane Gerichte, Getränke und ausgewählte Weine.",
+        s_wines_title: "Weinkarte",
+        s_wines_desc: "Provence-Rosés, frische Weißweine, kräftige Rotweine und Schaumwein.",
+        s3_title: "Die Abende",
+        s3_desc: "Musik, Sundowner und gesellige Abende.",
+        s4_title: "Tisch reservieren",
+        s4_desc: "Tisch direkt am Wasser sichern: Datum, Uhrzeit und Gästezahl im Nu.",
+        s5_title: "Bewertungen",
+        s5_desc: "Rückmeldungen unserer Gäste mit Blick auf die Bucht.",
+        s6_title: "Unsere Geschichte",
+        s6_desc: "Siebzig Jahre Küstentradition, Familie und Lebensart in Cavalaire.",
+        c_phone: "📞 Anrufen: 04 94 00 00 00",
+        c_address: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
+        c_email: "✉️ Kontakt: contact@bistrotdesam.fr",
+        c_directions: "🧭 Route"
       }
     };
 
-    const select = document.getElementById("lang-select");
-
+    const langSelect = document.getElementById("lang-select");
     function applyLang(lang) {
       const dict = translations[lang] || translations.fr;
       document.documentElement.lang = lang;
-
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
         if (dict[key]) el.textContent = dict[key];
       });
-
-      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-        const key = el.getAttribute("data-i18n-html");
-        if (dict[key]) el.innerHTML = dict[key];
-      });
-
       localStorage.setItem("bistrot_lang", lang);
     }
 
     const savedLang = localStorage.getItem("bistrot_lang") || "fr";
-    select.value = savedLang;
+    langSelect.value = savedLang;
     applyLang(savedLang);
-    select.addEventListener("change", () => applyLang(select.value));
+    langSelect.addEventListener("change", () => applyLang(langSelect.value));
   </script>
 </body>
 </html>
