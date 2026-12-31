@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>After Beach &amp; Soirées — Le Dauphin Plage</title>
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
-  <link href="[https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap)" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --lagon-profond: #144d54;
@@ -183,6 +183,7 @@
 
     .nav-photo-aperitifs { object-position: center 78%; }
     .nav-photo-wines     { object-position: center 64%; }
+    .nav-photo-evenings  { object-position: center 35%; }
 
     .nav-link:hover .nav-photo {
       opacity: 1;
@@ -332,7 +333,7 @@
       <a class="nav-link" href="notre-histoire.html">
         <span class="nav-title" data-i18n="nav_story">Notre histoire</span>
         <span class="nav-photo-wrap">
-          <img class="nav-photo nav-photo-story" src="[https://raw.githubusercontent.com/royersamuel1-sketch/bistrot-de-sam/main/georges-feu-de-bois.webp](https://raw.githubusercontent.com/royersamuel1-sketch/bistrot-de-sam/main/georges-feu-de-bois.webp)" alt="" aria-hidden="true">
+          <img class="nav-photo nav-photo-story" src="https://raw.githubusercontent.com/royersamuel1-sketch/bistrot-de-sam/main/georges-feu-de-bois.webp" alt="" aria-hidden="true">
         </span>
       </a>
 
@@ -366,6 +367,15 @@
 
       <a class="nav-link is-active" href="soirees.html">
         <span class="nav-title" data-i18n="nav_evenings">Nos soirées</span>
+        <span class="nav-photo-wrap">
+          <img
+            class="nav-photo nav-photo-evenings"
+            src="image-soiree.jpg?v=2"
+            alt=""
+            aria-hidden="true"
+            onerror="if (!this.dataset.fb) { this.dataset.fb = '1'; this.src = 'image-soiree.jpeg?v=2'; } else { this.parentElement.style.display = 'none'; }"
+          >
+        </span>
       </a>
 
       <a class="nav-link" href="reservation.html">
