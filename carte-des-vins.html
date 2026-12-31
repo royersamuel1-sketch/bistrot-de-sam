@@ -121,6 +121,13 @@
       box-shadow: 0 3px 10px rgba(110, 66, 15, 0.24);
     }
 
+    .nav-aperitifs {
+      background: linear-gradient(145deg, #d87a4a 0%, #9c4a1d 100%);
+      border-bottom-color: #542309;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(84, 35, 9, 0.24);
+    }
+
     .nav-wines {
       background: linear-gradient(145deg, #984461 0%, #642239 100%);
       border-bottom-color: #38101e;
@@ -350,13 +357,14 @@
   <header class="top-bar">
     <nav class="nav-links" aria-label="Navigation">
       <a class="nav-btn nav-home" href="index.html" data-i18n="nav_home">Accueil</a>
-      <a class="nav-btn nav-suggestions" href="suggestions_jour.html" data-i18n="nav_suggestions">Suggestions du jour</a>
-      <a class="nav-btn nav-menu" href="carte.html" data-i18n="nav_menu">Carte du restaurant</a>
-      <a class="nav-btn nav-wines is-active" href="carte-des-vins.html" data-i18n="nav_wines">Carte des vins</a>
-      <a class="nav-btn nav-evenings" href="soirees.html" data-i18n="nav_evenings">Les soirées</a>
+      <a class="nav-btn nav-story" href="notre-histoire.html" data-i18n="nav_story">Notre histoire</a>
+      <a class="nav-btn nav-suggestions" href="suggestions_jour.html" data-i18n="nav_suggestions">Nos suggestions</a>
+      <a class="nav-btn nav-menu" href="carte.html" data-i18n="nav_menu">Notre carte</a>
+      <a class="nav-btn nav-aperitifs" href="aperitifs-boissons.html" data-i18n="nav_aperitifs">Nos boissons</a>
+      <a class="nav-btn nav-wines is-active" href="carte-des-vins.html" data-i18n="nav_wines">Nos vins</a>
+      <a class="nav-btn nav-evenings" href="soirees.html" data-i18n="nav_evenings">Nos soirées</a>
       <a class="nav-btn nav-reserve" href="reservation.html" data-i18n="nav_reserve">Réserver une table</a>
       <a class="nav-btn nav-reviews" href="avis.html" data-i18n="nav_reviews">Avis</a>
-      <a class="nav-btn nav-story" href="notre-histoire.html" data-i18n="nav_story">Notre histoire</a>
     </nav>
 
     <div class="lang-switch" aria-label="Langue">
@@ -479,13 +487,14 @@
     const translations = {
       fr: {
         nav_home: "Accueil",
-        nav_suggestions: "Suggestions du jour",
-        nav_menu: "Carte du restaurant",
-        nav_wines: "Carte des vins",
-        nav_evenings: "Les soirées",
+        nav_story: "Notre histoire",
+        nav_suggestions: "Nos suggestions",
+        nav_menu: "Notre carte",
+        nav_aperitifs: "Nos boissons",
+        nav_wines: "Nos vins",
+        nav_evenings: "Nos soirées",
         nav_reserve: "Réserver une table",
         nav_reviews: "Avis",
-        nav_story: "Notre histoire",
         title: "Carte des vins",
         sec_rose: "Nos vins Rosés",
         sec_rouge: "Nos Vins Rouges",
@@ -510,13 +519,14 @@
       },
       en: {
         nav_home: "Home",
-        nav_suggestions: "Daily Specials",
-        nav_menu: "Restaurant Menu",
-        nav_wines: "Wine List",
-        nav_evenings: "Evenings",
+        nav_story: "Our Story",
+        nav_suggestions: "Today's Specials",
+        nav_menu: "Our Menu",
+        nav_aperitifs: "Our Drinks",
+        nav_wines: "Our Wines",
+        nav_evenings: "Our Evenings",
         nav_reserve: "Book a table",
         nav_reviews: "Reviews",
-        nav_story: "Our Story",
         title: "Wine List",
         sec_rose: "Our Rosé Wines",
         sec_rouge: "Our Red Wines",
@@ -541,13 +551,14 @@
       },
       it: {
         nav_home: "Home",
-        nav_suggestions: "Suggerimenti del giorno",
-        nav_menu: "Carta del ristorante",
-        nav_wines: "Carta dei vini",
-        nav_evenings: "Le serate",
+        nav_story: "La nostra storia",
+        nav_suggestions: "I nostri suggerimenti",
+        nav_menu: "La nostra carta",
+        nav_aperitifs: "Le nostre bevande",
+        nav_wines: "I nostri vini",
+        nav_evenings: "Le nostre serate",
         nav_reserve: "Prenota un tavolo",
         nav_reviews: "Recensioni",
-        nav_story: "La nostra storia",
         title: "Carta dei vini",
         sec_rose: "I nostri vini Rosati",
         sec_rouge: "I nostri vini Rossi",
@@ -572,13 +583,14 @@
       },
       es: {
         nav_home: "Inicio",
-        nav_suggestions: "Sugerencias del día",
-        nav_menu: "Carta del restaurante",
-        nav_wines: "Carta de vinos",
-        nav_evenings: "Las veladas",
-        nav_reserve: "Reservar mesa",
-        nav_reviews: "Opiniones",
         nav_story: "Nuestra historia",
+        nav_suggestions: "Nuestras sugerencias",
+        nav_menu: "Nuestra carta",
+        nav_aperitifs: "Nuestras bebidas",
+        nav_wines: "Nuestros vinos",
+        nav_evenings: "Nuestras noches",
+        nav_reserve: "Reservar una mesa",
+        nav_reviews: "Reseñas",
         title: "Carta de vinos",
         sec_rose: "Nuestros vinos Rosados",
         sec_rouge: "Nuestros vinos Tintos",
@@ -603,13 +615,14 @@
       },
       de: {
         nav_home: "Startseite",
-        nav_suggestions: "Tagesempfehlungen",
-        nav_menu: "Speisekarte",
-        nav_wines: "Weinkarte",
-        nav_evenings: "Die Abende",
+        nav_story: "Unsere Geschichte",
+        nav_suggestions: "Unsere Empfehlungen",
+        nav_menu: "Unsere Karte",
+        nav_aperitifs: "Unsere Getränke",
+        nav_wines: "Unsere Weine",
+        nav_evenings: "Unsere Abende",
         nav_reserve: "Tisch reservieren",
         nav_reviews: "Bewertungen",
-        nav_story: "Unsere Geschichte",
         title: "Weinkarte",
         sec_rose: "Unsere Roséweine",
         sec_rouge: "Unsere Rotweine",
