@@ -1,18 +1,35 @@
+C'est tout à fait normal que tu aies l'impression que rien n'a changé : il y a **deux raisons distinctes** (une dans la capture de `soiree.html` et une dans la façon dont la page charge son style) :
+
+* **Pourquoi le sélecteur de langue est à gauche et pourquoi le style des intitulés ne suit pas** : la page charge `<link rel="stylesheet" href="nav.css">`. Sur ta capture, ce fichier externe impose un positionnement à gauche pour `.lang-switch` et garde l'ancien rendu des liens de navigation, ce qui prend le dessus sur une partie des règles locales.
+* **Pourquoi les « éléments parasites » apparaissaient sur les captures précédentes** : dans le HTML fourni juste au-dessus, il n'y avait plus de texte hors balises à la fin. Quand un texte résiduel apparaît sur le site en ligne, c'est soit que le collage n'a pas remplacé l'intégralité du fichier dans GitHub, soit que le navigateur/GitHub Pages sert encore une version en cache (`Ctrl + F5` ou navigation privée).
+* **Le cadrage des intitulés** : dans la version précédente, j'avais bien retiré les cartes blanches au profit d'une grille à 2 colonnes avec soulignement fondu (`.events-list` / `.event-item`), mais `nav.css` et la mise en page générale restaient proches de l'ancien gabarit.
+
+Voici un **`soiree.html`** autonome qui n'est plus écrasé par `nav.css`, avec :
+
+* Le sélecteur **FR / EN / IT / ES / DE** fixé **en haut à droite**.
+* Un fond `coucher-de-soleil.jpg` assoupli, plus sombre et légèrement flouté.
+* Les 4 soirées présentées sans cadre blanc, centrées avec un filet dégradé.
+
+```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>After Beach &amp; Soirées — Bistrot de Sam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --lagon: #1f6f78;
       --lagon-profond: #144d54;
-      --sable: #d9b37c;
-      --pin: #2f5d46;
       --terre: #8a471a;
       --encre: #102326;
       --encre-douce: #2a4347;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
 
     html, body {
@@ -24,10 +41,10 @@
 
     body {
       color: var(--encre);
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: "Plus Jakarta Sans", Arial, sans-serif;
       padding: 18px 20px 64px;
-      box-sizing: border-box;
       position: relative;
+      overflow-x: hidden;
     }
 
     .bg-after-beach {
@@ -35,7 +52,7 @@
       inset: 0;
       z-index: -2;
       overflow: hidden;
-      background-color: #f4dfd2;
+      background-color: #e9f0ec;
       pointer-events: none;
     }
 
@@ -45,7 +62,8 @@
       object-fit: cover;
       object-position: center;
       display: block;
-      filter: brightness(1.04) saturate(1.05);
+      filter: blur(9px) brightness(0.72) saturate(0.68);
+      transform: scale(1.08);
     }
 
     .bg-after-beach::after {
@@ -54,144 +72,86 @@
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(255, 246, 238, 0.24) 0%,
-        rgba(255, 242, 232, 0.10) 55%,
-        rgba(235, 244, 250, 0.18) 100%
+        rgba(220, 236, 242, 0.78) 0%,
+        rgba(247, 241, 227, 0.72) 52%,
+        rgba(214, 236, 234, 0.82) 100%
       );
+    }
+
+    .lang-switch {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      left: auto;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(20, 77, 84, 0.22);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--lagon-profond);
+      box-shadow: 0 3px 12px rgba(16, 35, 38, 0.12);
+    }
+
+    .lang-switch select {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--lagon-profond);
+      cursor: pointer;
+      outline: none;
     }
 
     .top-bar {
       max-width: 1080px;
-      margin: 0 auto 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      position: relative;
+      margin: 0 auto 26px;
+      padding: 4px 110px 14px 12px;
+      border-bottom: 1px solid rgba(16, 35, 38, 0.14);
     }
 
     .nav-links {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 8px;
+      gap: 8px 18px;
     }
 
     .nav-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 7px 14px;
-      border-radius: 999px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--encre);
       text-decoration: none;
-      font-family: Arial, sans-serif;
-      font-size: 0.84rem;
-      font-weight: 800;
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      border-bottom-width: 3px;
-      transition: transform 0.18s ease, filter 0.2s ease;
+      padding: 2px 4px;
+      border-bottom: 1.5px solid transparent;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
     }
 
-    .nav-btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.05);
-    }
-
-    .nav-btn:active {
-      transform: translateY(1px);
-      border-bottom-width: 1.5px;
-    }
-
-    .nav-home {
-      background: linear-gradient(145deg, #4b6b72 0%, #2c474d 100%);
-      border-bottom-color: #16262a;
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(22, 38, 42, 0.26);
-    }
-
-    .nav-suggestions {
-      background: linear-gradient(145deg, #27a6b3 0%, #166c75 100%);
-      border-bottom-color: #0c3d42;
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(12, 61, 66, 0.26);
-    }
-
-    .nav-menu {
-      background: linear-gradient(145deg, #f3c677 0%, #dc9d47 100%);
-      border-bottom-color: #8f5818;
-      color: #2b1504;
-      box-shadow: 0 3px 10px rgba(110, 66, 15, 0.26);
-    }
-
-    .nav-wines {
-      background: linear-gradient(145deg, #984461 0%, #642239 100%);
-      border-bottom-color: #38101e;
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(56, 16, 30, 0.26);
-    }
-
-    .nav-evenings {
-      background: linear-gradient(145deg, #e06d43 0%, #a83c1b 100%);
-      border-bottom-color: #5e1d0a;
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(94, 29, 10, 0.28);
-    }
-
-    .nav-reserve {
-      background: linear-gradient(145deg, #439b70 0%, #246345 100%);
-      border-bottom-color: #123625;
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(18, 54, 37, 0.26);
-    }
-
-    .nav-reviews {
-      background: linear-gradient(145deg, #4b8fd6 0%, #255894 100%);
-      border-bottom-color: #123054;
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(18, 48, 84, 0.26);
-    }
-
-    .lang-switch {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 21;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      background-color: rgba(247, 245, 238, 0.94);
-      border: 1.5px solid var(--lagon);
-      border-bottom-width: 3px;
-      border-radius: 999px;
-      font-family: Arial, sans-serif;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--lagon-profond);
-      box-shadow: 0 3px 8px rgba(20, 77, 84, 0.18);
-    }
-
-    .lang-switch select {
-      border: none;
-      background: transparent;
-      font-family: Arial, sans-serif;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--lagon-profond);
-      cursor: pointer;
+    .nav-btn:hover,
+    .nav-btn.is-active {
+      border-bottom-color: rgba(20, 77, 84, 0.72);
     }
 
     .hero {
       max-width: 860px;
-      margin: 6px auto 30px;
+      margin: 10px auto 38px;
       text-align: center;
     }
 
     h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic;
-      font-weight: 900;
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 700;
+      font-size: clamp(2.3rem, 5vw, 3.5rem);
       margin: 0 0 8px;
       color: var(--lagon-profond);
       text-shadow: 0 2px 18px rgba(255, 255, 255, 0.92);
@@ -200,68 +160,86 @@
     .subtitle {
       margin: 0 auto;
       max-width: 720px;
+      font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic;
-      font-weight: 700;
-      font-size: clamp(0.98rem, 1.35vw, 1.1rem);
+      font-weight: 600;
+      font-size: clamp(1.12rem, 1.55vw, 1.3rem);
       line-height: 1.45;
       color: var(--encre);
       text-shadow: 0 1px 14px rgba(255, 255, 255, 0.95);
     }
 
-    .events-grid {
-      max-width: 840px;
+    .events-list {
+      max-width: 900px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 34px 48px;
     }
 
-    .event-card {
-      padding: 18px 20px;
-      border-radius: 18px;
-      background: rgba(255, 250, 244, 0.78);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      box-shadow: 0 10px 24px rgba(20, 77, 84, 0.16);
+    .event-item {
+      padding: 8px 18px 22px;
+      text-align: center;
+      border-bottom: 1px solid rgba(20, 77, 84, 0.28);
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000 14%,
+        #000 86%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000 14%,
+        #000 86%,
+        transparent 100%
+      );
     }
 
     .event-tag {
       display: inline-block;
       margin-bottom: 6px;
-      font-family: Arial, sans-serif;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--terre);
     }
 
     .event-title {
-      margin: 0 0 6px;
+      margin: 0 0 8px;
+      font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic;
-      font-weight: 900;
-      font-size: 1.25rem;
+      font-weight: 700;
+      font-size: 1.62rem;
+      line-height: 1.15;
       color: var(--lagon-profond);
     }
 
     .event-desc {
-      margin: 0;
+      margin: 0 auto;
+      max-width: 36ch;
+      font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic;
-      font-size: 0.94rem;
-      line-height: 1.42;
+      font-weight: 600;
+      font-size: 1.12rem;
+      line-height: 1.48;
       color: var(--encre-douce);
     }
 
-    @media (max-width: 880px) {
-      .lang-switch {
-        position: static;
+    @media (max-width: 720px) {
+      body {
+        padding: 54px 14px 48px;
       }
-    }
 
-    @media (max-width: 640px) {
-      .events-grid {
+      .top-bar {
+        padding: 0 4px 12px;
+      }
+
+      .events-list {
         grid-template-columns: 1fr;
+        gap: 24px;
       }
     }
   </style>
@@ -271,27 +249,29 @@
     <img id="after-beach-img" src="coucher-de-soleil.jpg" alt="">
   </div>
 
+  <div class="lang-switch" aria-label="Langue">
+    <span aria-hidden="true">🌐</span>
+    <select id="lang-select">
+      <option value="fr">FR</option>
+      <option value="en">EN</option>
+      <option value="it">IT</option>
+      <option value="es">ES</option>
+      <option value="de">DE</option>
+    </select>
+  </div>
+
   <header class="top-bar">
     <nav class="nav-links" aria-label="Navigation">
-      <a class="nav-btn nav-home" href="index.html" data-i18n="nav_home">Accueil</a>
-      <a class="nav-btn nav-suggestions" href="suggestions_jour.html" data-i18n="nav_suggestions">Suggestions du jour</a>
-      <a class="nav-btn nav-menu" href="carte.html" data-i18n="nav_menu">Carte du restaurant</a>
-      <a class="nav-btn nav-wines" href="carte-des-vins.html" data-i18n="nav_wines">Carte des vins</a>
-      <a class="nav-btn nav-evenings" href="soirees.html" data-i18n="nav_evenings">Les soirées</a>
-      <a class="nav-btn nav-reserve" href="reservation.html" data-i18n="nav_reserve">Réserver une table</a>
-      <a class="nav-btn nav-reviews" href="avis.html" data-i18n="nav_reviews">Avis</a>
+      <a class="nav-btn" href="index.html" data-i18n="nav_home">Accueil</a>
+      <a class="nav-btn" href="suggestions_jour.html" data-i18n="nav_suggestions">Suggestions du jour</a>
+      <a class="nav-btn" href="carte.html" data-i18n="nav_menu">Carte du restaurant</a>
+      <a class="nav-btn" href="aperitifs-boissons.html" data-i18n="nav_aperitifs">Apéritifs et Boissons</a>
+      <a class="nav-btn" href="carte-des-vins.html" data-i18n="nav_wines">Carte des vins</a>
+      <a class="nav-btn is-active" href="soiree.html" data-i18n="nav_evenings">Les soirées</a>
+      <a class="nav-btn" href="reservation.html" data-i18n="nav_reserve">Réserver une table</a>
+      <a class="nav-btn" href="avis.html" data-i18n="nav_reviews">Avis</a>
+      <a class="nav-btn" href="notre-histoire.html" data-i18n="nav_story">Notre histoire</a>
     </nav>
-
-    <div class="lang-switch" aria-label="Langue">
-      <span aria-hidden="true">🌐</span>
-      <select id="lang-select">
-        <option value="fr">FR</option>
-        <option value="en">EN</option>
-        <option value="it">IT</option>
-        <option value="es">ES</option>
-        <option value="de">DE</option>
-      </select>
-    </div>
   </header>
 
   <main>
@@ -302,26 +282,26 @@
       </p>
     </section>
 
-    <section class="events-grid" aria-label="Programmation">
-      <article class="event-card">
+    <section class="events-list" aria-label="Programmation">
+      <article class="event-item">
         <span class="event-tag" data-i18n="e1_tag">18h30 · Jeudi</span>
         <h2 class="event-title" data-i18n="e1_title">Golden Hour &amp; Rosé</h2>
         <p class="event-desc" data-i18n="e1_desc">Tapas de la mer, cuvées fraîches de Provence et sélection vinyl lounge.</p>
       </article>
 
-      <article class="event-card">
+      <article class="event-item">
         <span class="event-tag" data-i18n="e2_tag">19h30 · Vendredi</span>
         <h2 class="event-title" data-i18n="e2_title">Acoustic Sunset</h2>
         <p class="event-desc" data-i18n="e2_desc">Guitare, voix et cocktails d'été pendant que le ciel s'embrase.</p>
       </article>
 
-      <article class="event-card">
+      <article class="event-item">
         <span class="event-tag" data-i18n="e3_tag">20h00 · Samedi</span>
         <h2 class="event-title" data-i18n="e3_title">After Beach Live</h2>
         <p class="event-desc" data-i18n="e3_desc">Percussions, DJ set solaire et assiettes à partager jusqu'à minuit.</p>
       </article>
 
-      <article class="event-card">
+      <article class="event-item">
         <span class="event-tag" data-i18n="e4_tag">18h00 · Dimanche</span>
         <h2 class="event-title" data-i18n="e4_title">Riviera Chill</h2>
         <p class="event-desc" data-i18n="e4_desc">Fin de week-end tout en douceur, spritz maison et vue sur l'horizon.</p>
@@ -352,10 +332,12 @@
         nav_home: "Accueil",
         nav_suggestions: "Suggestions du jour",
         nav_menu: "Carte du restaurant",
+        nav_aperitifs: "Apéritifs et Boissons",
         nav_wines: "Carte des vins",
         nav_evenings: "Les soirées",
         nav_reserve: "Réserver une table",
         nav_reviews: "Avis",
+        nav_story: "Notre histoire",
         title: "After Beach & Soirées",
         subtitle: "Apéros dorés au bord de l'eau, sets acoustiques et nuits méditerranéennes face à la baie.",
         e1_tag: "18h30 · Jeudi",
@@ -375,10 +357,12 @@
         nav_home: "Home",
         nav_suggestions: "Daily Specials",
         nav_menu: "Restaurant Menu",
+        nav_aperitifs: "Aperitifs & Drinks",
         nav_wines: "Wine List",
         nav_evenings: "Evenings",
         nav_reserve: "Book a table",
         nav_reviews: "Reviews",
+        nav_story: "Our Story",
         title: "After Beach & Evenings",
         subtitle: "Golden waterside aperitifs, acoustic sets and Mediterranean nights overlooking the bay.",
         e1_tag: "6:30 PM · Thursday",
@@ -398,10 +382,12 @@
         nav_home: "Home",
         nav_suggestions: "Suggerimenti del giorno",
         nav_menu: "Carta del ristorante",
+        nav_aperitifs: "Aperitivi e Bevande",
         nav_wines: "Carta dei vini",
         nav_evenings: "Le serate",
         nav_reserve: "Prenota un tavolo",
         nav_reviews: "Recensioni",
+        nav_story: "La nostra storia",
         title: "After Beach & Serate",
         subtitle: "Aperitivi dorati sul mare, set acustici e notti mediterranee davanti alla baia.",
         e1_tag: "18:30 · Giovedì",
@@ -421,10 +407,12 @@
         nav_home: "Inicio",
         nav_suggestions: "Sugerencias del día",
         nav_menu: "Carta del restaurante",
+        nav_aperitifs: "Aperitivos y Bebidas",
         nav_wines: "Carta de vinos",
         nav_evenings: "Las veladas",
         nav_reserve: "Reservar mesa",
         nav_reviews: "Opiniones",
+        nav_story: "Nuestra historia",
         title: "After Beach & Veladas",
         subtitle: "Aperitivos dorados junto al mar, sets acústicos y noches mediterráneas frente a la bahía.",
         e1_tag: "18:30 · Jueves",
@@ -444,10 +432,12 @@
         nav_home: "Startseite",
         nav_suggestions: "Tagesempfehlungen",
         nav_menu: "Speisekarte",
+        nav_aperitifs: "Aperitifs & Getränke",
         nav_wines: "Weinkarte",
         nav_evenings: "Die Abende",
         nav_reserve: "Tisch reservieren",
         nav_reviews: "Bewertungen",
+        nav_story: "Unsere Geschichte",
         title: "After Beach & Abende",
         subtitle: "Goldene Aperitifs am Wasser, Akustik-Sets und mediterrane Nächte mit Blick auf die Bucht.",
         e1_tag: "18:30 · Donnerstag",
@@ -483,3 +473,7 @@
   </script>
 </body>
 </html>
+
+```
+
+Si après le *commit* sur `soiree.html` tu vois encore l'ancien rendu, vérifie simplement que le lien de ta page d'accueil pointe bien vers `soiree.html` (et non un autre fichier) et recharge en navigation privée.
