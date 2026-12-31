@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Carte du restaurant — Bistrot de Sam</title>
+  <title>Carte du restaurant — Le Dauphin Plage</title>
   <style>
     :root {
       --lagon: #1f6f78;
@@ -24,7 +24,7 @@
 
     html {
       position: relative;
-      background-color: #eef3f0;
+      background-color: #eaf3f4;
     }
 
     html::before {
@@ -32,17 +32,15 @@
       position: fixed;
       inset: 0;
       z-index: -1;
-      background-image:
-        linear-gradient(
-          180deg,
-          rgba(235, 245, 247, 0.48) 0%,
-          rgba(247, 242, 230, 0.40) 52%,
-          rgba(220, 238, 236, 0.54) 100%
-        ),
-        url("dauphin-plage.jpg");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+      background: linear-gradient(
+        180deg,
+        #dcecf2 0%,
+        #e9f0ec 24%,
+        #f7f1e3 42%,
+        #d6ecea 60%,
+        #e7efe8 78%,
+        #f6eedf 100%
+      );
       pointer-events: none;
     }
 
@@ -54,7 +52,7 @@
     }
 
     .top-bar {
-      max-width: 1120px;
+      max-width: 1200px;
       margin: 0 auto 24px;
       display: flex;
       flex-wrap: wrap;
@@ -121,6 +119,13 @@
       border-bottom-color: #8f5818;
       color: #2b1504;
       box-shadow: 0 3px 10px rgba(110, 66, 15, 0.24);
+    }
+
+    .nav-aperitifs {
+      background: linear-gradient(145deg, #d87a4a 0%, #9c4a1d 100%);
+      border-bottom-color: #542309;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(84, 35, 9, 0.24);
     }
 
     .nav-wines {
@@ -335,13 +340,14 @@
   <header class="top-bar">
     <nav class="nav-links" aria-label="Navigation">
       <a class="nav-btn nav-home" href="index.html" data-i18n="nav_home">Accueil</a>
+      <a class="nav-btn nav-story" href="notre-histoire.html" data-i18n="nav_story">Notre histoire</a>
       <a class="nav-btn nav-suggestions" href="suggestions_jour.html" data-i18n="nav_suggestions">Suggestions du jour</a>
       <a class="nav-btn nav-menu is-active" href="carte.html" data-i18n="nav_menu">Carte du restaurant</a>
+      <a class="nav-btn nav-aperitifs" href="aperitifs-boissons.html" data-i18n="nav_aperitifs">Nos boissons</a>
       <a class="nav-btn nav-wines" href="carte-des-vins.html" data-i18n="nav_wines">Carte des vins</a>
       <a class="nav-btn nav-evenings" href="soirees.html" data-i18n="nav_evenings">Les soirées</a>
       <a class="nav-btn nav-reserve" href="reservation.html" data-i18n="nav_reserve">Réserver une table</a>
       <a class="nav-btn nav-reviews" href="avis.html" data-i18n="nav_reviews">Avis</a>
-      <a class="nav-btn nav-story" href="notre-histoire.html" data-i18n="nav_story">Notre histoire</a>
     </nav>
 
     <div class="lang-switch" aria-label="Langue">
@@ -448,13 +454,14 @@
     const translations = {
       fr: {
         nav_home: "Accueil",
+        nav_story: "Notre histoire",
         nav_suggestions: "Suggestions du jour",
         nav_menu: "Carte du restaurant",
+        nav_aperitifs: "Nos boissons",
         nav_wines: "Carte des vins",
         nav_evenings: "Les soirées",
         nav_reserve: "Réserver une table",
         nav_reviews: "Avis",
-        nav_story: "Notre histoire",
         title: "Carte du restaurant",
         sec_starters: "Entrées",
         sec_mains: "Plats",
@@ -476,13 +483,14 @@
       },
       en: {
         nav_home: "Home",
+        nav_story: "Our Story",
         nav_suggestions: "Daily Specials",
         nav_menu: "Restaurant Menu",
+        nav_aperitifs: "Our Drinks",
         nav_wines: "Wine List",
         nav_evenings: "Evenings",
         nav_reserve: "Book a table",
         nav_reviews: "Reviews",
-        nav_story: "Our Story",
         title: "Restaurant Menu",
         sec_starters: "Starters",
         sec_mains: "Mains",
@@ -504,13 +512,14 @@
       },
       it: {
         nav_home: "Home",
+        nav_story: "La nostra storia",
         nav_suggestions: "Suggerimenti del giorno",
         nav_menu: "Carta del ristorante",
+        nav_aperitifs: "Le nostre bevande",
         nav_wines: "Carta dei vini",
         nav_evenings: "Le serate",
         nav_reserve: "Prenota un tavolo",
         nav_reviews: "Recensioni",
-        nav_story: "La nostra storia",
         title: "Carta del ristorante",
         sec_starters: "Antipasti",
         sec_mains: "Piatti",
@@ -532,13 +541,14 @@
       },
       es: {
         nav_home: "Inicio",
+        nav_story: "Nuestra historia",
         nav_suggestions: "Sugerencias del día",
         nav_menu: "Carta del restaurante",
+        nav_aperitifs: "Nuestras bebidas",
         nav_wines: "Carta de vinos",
         nav_evenings: "Las veladas",
         nav_reserve: "Reservar mesa",
         nav_reviews: "Opiniones",
-        nav_story: "Nuestra historia",
         title: "Carta del restaurante",
         sec_starters: "Entrantes",
         sec_mains: "Platos",
@@ -560,13 +570,14 @@
       },
       de: {
         nav_home: "Startseite",
+        nav_story: "Unsere Geschichte",
         nav_suggestions: "Tagesempfehlungen",
         nav_menu: "Speisekarte",
+        nav_aperitifs: "Unsere Getränke",
         nav_wines: "Weinkarte",
         nav_evenings: "Die Abende",
         nav_reserve: "Tisch reservieren",
         nav_reviews: "Bewertungen",
-        nav_story: "Unsere Geschichte",
         title: "Speisekarte",
         sec_starters: "Vorspeisen",
         sec_mains: "Hauptgerichte",
@@ -591,3 +602,18 @@
     const langSelect = document.getElementById("lang-select");
     function applyLang(lang) {
       const dict = translations[lang] || translations.fr;
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      localStorage.setItem("bistrot_lang", lang);
+    }
+
+    const savedLang = localStorage.getItem("bistrot_lang") || "fr";
+    langSelect.value = savedLang;
+    applyLang(savedLang);
+    langSelect.addEventListener("change", (e) => applyLang(e.target.value));
+  </script>
+</body>
+</html>
