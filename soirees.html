@@ -371,9 +371,9 @@
         <span class="nav-logo-wrap">
           <img
             class="nav-logo-img"
-            src="logo-dauphin1.jpg?v=2"
+            src="dauphinplage.jpg?v=3"
             alt="Logo Le Dauphin Plage"
-            onerror="this.parentElement.style.display = 'none';"
+            onerror="if (!this.dataset.fb) { this.dataset.fb = '1'; this.src = 'logo-dauphin1.jpg?v=3'; } else { this.parentElement.style.display = 'none'; }"
           >
         </span>
       </a>
@@ -404,10 +404,10 @@
         <span class="nav-photo-wrap">
           <img
             class="nav-photo nav-photo-aperitifs"
-            src="boissons.jpg?v=2"
+            src="boisson.jpg?v=3"
             alt=""
             aria-hidden="true"
-            onerror="if (!this.dataset.fb) { this.dataset.fb = '1'; this.src = 'apero1.jpg?v=2'; } else { this.parentElement.style.display = 'none'; }"
+            onerror="const fb = ['boissons.jpg?v=3','boissons_2.jpg?v=3','apero1.jpg?v=3']; const i = Number(this.dataset.fb || 0); if (i < fb.length) { this.dataset.fb = String(i + 1); this.src = fb[i]; } else { this.parentElement.style.display = 'none'; }"
           >
         </span>
       </a>
