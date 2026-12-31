@@ -98,7 +98,7 @@
     }
 
     .top-bar {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto 24px;
       padding: 4px 110px 14px 12px;
       border-bottom: 1px solid rgba(22, 35, 38, 0.14);
@@ -109,7 +109,7 @@
       flex-wrap: wrap;
       justify-content: center;
       align-items: flex-start;
-      gap: 10px 22px;
+      gap: 10px 20px;
     }
 
     .nav-link {
@@ -150,6 +150,37 @@
       transform: translateY(-1px);
     }
 
+    .nav-logo-wrap {
+      width: 124px;
+      height: 40px;
+      margin-top: 2px;
+      overflow: hidden;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-mask-image:
+        radial-gradient(ellipse 60% 66% at 50% 50%, #000 46%, rgba(0, 0, 0, 0.52) 76%, transparent 100%);
+      mask-image:
+        radial-gradient(ellipse 60% 66% at 50% 50%, #000 46%, rgba(0, 0, 0, 0.52) 76%, transparent 100%);
+    }
+
+    .nav-logo-img {
+      display: block;
+      width: auto;
+      height: 38px;
+      max-width: none;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      transform: scaleX(1.24);
+      filter: contrast(1.16) brightness(1.06) saturate(1.04);
+      transition: transform 0.25s ease;
+    }
+
+    .nav-link:hover .nav-logo-img {
+      transform: scaleX(1.28);
+    }
+
     .nav-photo-wrap {
       width: 96px;
       height: 36px;
@@ -181,7 +212,7 @@
       filter: grayscale(100%) contrast(1.08) brightness(1.03);
     }
 
-    .nav-photo-aperitifs { object-position: center 78%; }
+    .nav-photo-aperitifs { object-position: center 62%; }
     .nav-photo-wines     { object-position: center 64%; }
     .nav-photo-evenings  { object-position: center 35%; }
 
@@ -296,6 +327,15 @@
         padding: 0 4px 12px;
       }
 
+      .nav-logo-wrap {
+        width: 102px;
+        height: 32px;
+      }
+
+      .nav-logo-img {
+        height: 30px;
+      }
+
       .nav-photo-wrap {
         width: 78px;
         height: 28px;
@@ -328,6 +368,14 @@
     <nav class="nav-links" aria-label="Navigation">
       <a class="nav-link" href="index.html">
         <span class="nav-title" data-i18n="nav_home">Accueil</span>
+        <span class="nav-logo-wrap">
+          <img
+            class="nav-logo-img"
+            src="logo-dauphin1.jpg?v=2"
+            alt="Logo Le Dauphin Plage"
+            onerror="this.parentElement.style.display = 'none';"
+          >
+        </span>
       </a>
 
       <a class="nav-link" href="notre-histoire.html">
@@ -354,7 +402,13 @@
       <a class="nav-link" href="aperitifs-boissons.html">
         <span class="nav-title" data-i18n="nav_aperitifs">Nos boissons</span>
         <span class="nav-photo-wrap">
-          <img class="nav-photo nav-photo-aperitifs" src="apero1.jpg?v=2" alt="" aria-hidden="true">
+          <img
+            class="nav-photo nav-photo-aperitifs"
+            src="boissons.jpg?v=2"
+            alt=""
+            aria-hidden="true"
+            onerror="if (!this.dataset.fb) { this.dataset.fb = '1'; this.src = 'apero1.jpg?v=2'; } else { this.parentElement.style.display = 'none'; }"
+          >
         </span>
       </a>
 
