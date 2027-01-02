@@ -95,16 +95,16 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
 
-    /* Logo étendu en longueur, hauteur contenue, incrusté sans cadre */
+    /* Logo élargi et estompé sur tous les bords, sans cadre */
     .hero-logo {
       margin: 0 auto;
       padding: 0;
       text-align: center;
-      width: min(980px, 94vw);
-      height: 116px;
+      width: min(1080px, 98vw);
+      height: 144px;
       overflow: hidden;
       background: transparent;
       border: none;
@@ -114,15 +114,21 @@
       align-items: center;
       justify-content: center;
       -webkit-mask-image:
-        radial-gradient(ellipse 62% 66% at 50% 50%, #000 48%, rgba(0, 0, 0, 0.55) 76%, transparent 100%);
+        radial-gradient(ellipse 78% 72% at 50% 50%, #000 38%, rgba(0, 0, 0, 0.58) 68%, transparent 98%),
+        linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+      -webkit-mask-composite: source-in;
       mask-image:
-        radial-gradient(ellipse 62% 66% at 50% 50%, #000 48%, rgba(0, 0, 0, 0.55) 76%, transparent 100%);
+        radial-gradient(ellipse 78% 72% at 50% 50%, #000 38%, rgba(0, 0, 0, 0.58) 68%, transparent 98%),
+        linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+      mask-composite: intersect;
     }
 
     .hero-logo img {
       display: block;
       width: auto;
-      height: 112px;
+      height: 138px;
       max-width: none;
       margin: 0 auto;
       object-fit: contain;
@@ -132,9 +138,9 @@
       box-shadow: none;
       background: transparent;
       mix-blend-mode: multiply;
-      transform: scaleX(1.38);
+      transform: scaleX(1.52);
       transform-origin: center;
-      filter: contrast(1.16) brightness(1.06) saturate(1.05);
+      filter: contrast(1.14) brightness(1.06) saturate(1.04);
     }
 
     .home-nav-wrap {
@@ -142,7 +148,7 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       flex: 1;
       justify-content: center;
     }
@@ -164,7 +170,25 @@
       background: transparent;
       border: none;
       box-shadow: none;
-      transition: transform 0.2s ease;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-link-boxed {
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 16px;
+      margin-top: 4px;
+      border-radius: 14px;
+      background: rgba(22, 35, 38, 0.14);
+      border: 1px solid rgba(22, 35, 38, 0.22);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .nav-link-boxed:hover {
+      background: rgba(22, 35, 38, 0.22);
+      border-color: rgba(22, 35, 38, 0.34);
     }
 
     .nav-link-full {
@@ -304,13 +328,13 @@
       }
 
       .hero-logo {
-        width: min(96vw, 560px);
-        height: 86px;
+        width: min(98vw, 640px);
+        height: 106px;
       }
 
       .hero-logo img {
-        height: 82px;
-        transform: scaleX(1.26);
+        height: 100px;
+        transform: scaleX(1.36);
       }
 
       .home-nav-grid {
@@ -324,6 +348,12 @@
 
       .nav-link-full .nav-title {
         font-size: 1.18rem;
+      }
+
+      .nav-link-boxed {
+        min-height: 40px;
+        padding: 6px 10px;
+        border-radius: 12px;
       }
 
       .nav-photo-wrap {
@@ -441,11 +471,11 @@
           </span>
         </a>
 
-        <a class="nav-link" href="reservation.html">
+        <a class="nav-link nav-link-boxed" href="reservation.html">
           <span class="nav-title" data-i18n="nav_reserve">Réserver une table</span>
         </a>
 
-        <a class="nav-link" href="avis.html">
+        <a class="nav-link nav-link-boxed" href="avis.html">
           <span class="nav-title" data-i18n="nav_reviews">Avis</span>
         </a>
       </div>
