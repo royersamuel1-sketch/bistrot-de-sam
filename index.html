@@ -442,7 +442,14 @@
         <a class="nav-link" href="suggestions_jour.html">
           <span class="nav-title" data-i18n="nav_suggestions">Nos suggestions</span>
           <span class="nav-photo-wrap">
-            <img class="nav-photo nav-photo-suggestions" src="suggestions.jpg?v=2" alt="" aria-hidden="true">
+            <img
+              class="nav-photo nav-photo-suggestions"
+              src="suggestions.jpg?v=2"
+              data-fallbacks='["suggestions_jour.jpg?v=2","images/suggestions.jpg?v=2","tataki-thon.jpg?v=2","dauphin-plage.jpg?v=2"]'
+              alt=""
+              aria-hidden="true"
+              onerror="const fb = JSON.parse(this.dataset.fallbacks || '[]'); if (fb.length) { this.dataset.fallbacks = JSON.stringify(fb.slice(1)); this.src = fb[0]; } else { this.parentElement.style.display = 'none'; }"
+            >
           </span>
         </a>
 
