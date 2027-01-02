@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Notre histoire — Le Dauphin Plage</title>
+  <title>After Beach &amp; Soirées — Le Dauphin Plage</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
+      --lagon-profond: #144d54;
+      --terre: #8a471a;
       --encre: #162326;
       --encre-douce: #2f4347;
-      --terre: #8a471a;
     }
 
     *, *::before, *::after {
@@ -22,50 +23,59 @@
       min-height: 100%;
       margin: 0;
       scroll-behavior: smooth;
-    }
-
-    html {
-      position: relative;
-      background-color: #eaf3f4;
-    }
-
-    /* Même fond d'écran dégradé que index.html */
-    html::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background: linear-gradient(
-        180deg,
-        #dcecf2 0%,
-        #e9f0ec 24%,
-        #f7f1e3 42%,
-        #d6ecea 60%,
-        #e7efe8 78%,
-        #f6eedf 100%
-      );
-      pointer-events: none;
+      background: transparent;
     }
 
     body {
       color: var(--encre);
       font-family: "Plus Jakarta Sans", Arial, sans-serif;
-      padding: 12px 16px 48px;
-      background: transparent;
+      padding: 12px 16px 64px;
+      position: relative;
       overflow-x: hidden;
     }
 
-    /* Sélecteur de langue identique à index.html */
+    .bg-after-beach {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background-color: #eef3f1;
+      pointer-events: none;
+    }
+
+    .bg-after-beach img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: blur(11px) brightness(1.06) saturate(0.58);
+      transform: scale(1.09);
+    }
+
+    .bg-after-beach::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(232, 243, 246, 0.84) 0%,
+        rgba(248, 243, 233, 0.80) 48%,
+        rgba(226, 241, 240, 0.86) 100%
+      );
+    }
+
     .lang-switch {
       position: fixed;
       top: 12px;
       right: 14px;
-      z-index: 30;
+      left: auto;
+      z-index: 40;
       display: inline-flex;
       align-items: center;
       gap: 4px;
       padding: 4px 10px;
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.84);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(22, 35, 38, 0.16);
@@ -87,12 +97,11 @@
       outline: none;
     }
 
-    /* Navigation éditoriale sans boutons colorés, fidèle à index.html */
     .top-bar {
-      max-width: 1080px;
-      margin: 0 auto 22px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(22, 35, 38, 0.12);
+      max-width: 1120px;
+      margin: 0 auto 24px;
+      padding: 4px 110px 14px 12px;
+      border-bottom: 1px solid rgba(22, 35, 38, 0.14);
     }
 
     .nav-links {
@@ -100,7 +109,7 @@
       flex-wrap: wrap;
       justify-content: center;
       align-items: flex-start;
-      gap: 10px 22px;
+      gap: 10px 20px;
     }
 
     .nav-link {
@@ -147,6 +156,11 @@
       margin-top: 3px;
       overflow: hidden;
       background: transparent;
+      border: none;
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       -webkit-mask-image:
         linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%),
         linear-gradient(to bottom, transparent 0%, #000 26%, #000 74%, transparent 100%);
@@ -167,19 +181,37 @@
       transition: opacity 0.25s ease, transform 0.3s ease;
     }
 
+    .nav-photo-logo {
+      width: auto;
+      height: 34px;
+      max-width: none;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      transform: scaleX(1.24);
+      filter: contrast(1.16) brightness(1.06) saturate(1.04);
+    }
+
+    .nav-link:hover .nav-photo-logo {
+      transform: scaleX(1.28);
+    }
+
     .nav-photo-story {
       object-position: center 18%;
       filter: grayscale(100%) contrast(1.08) brightness(1.03);
     }
 
-    .nav-link:hover .nav-photo {
+    .nav-photo-aperitifs { object-position: center 62%; }
+    .nav-photo-wines     { object-position: center 64%; }
+    .nav-photo-evenings  { object-position: center 35%; }
+
+    .nav-link:hover .nav-photo:not(.nav-photo-logo) {
       opacity: 1;
       transform: scale(1.04);
     }
 
     .hero {
-      max-width: 880px;
-      margin: 6px auto 26px;
+      max-width: 860px;
+      margin: 8px auto 38px;
       text-align: center;
     }
 
@@ -187,162 +219,109 @@
       font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic;
       font-weight: 700;
-      font-size: clamp(2.2rem, 5vw, 3.3rem);
-      margin: 0 0 8px;
+      font-size: clamp(2.3rem, 5vw, 3.45rem);
+      margin: 0 0 6px;
       color: var(--encre);
     }
 
-    .subtitle {
-      margin: 0 auto;
-      max-width: 760px;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-style: italic;
-      font-weight: 600;
-      font-size: clamp(1.1rem, 1.55vw, 1.28rem);
-      line-height: 1.45;
-      color: var(--encre-douce);
-    }
-
-    .story-container {
-      max-width: 920px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-      text-align: center;
-    }
-
-    /* Sections libres sans cadre ni fond, centrées */
-    .story-card {
-      padding: 4px 8px;
-      max-width: 760px;
-      margin: 0 auto;
-      text-align: center;
-      background: transparent;
-      border: none;
-      box-shadow: none;
-    }
-
-    .story-card h2 {
+    .heritage-line {
       margin: 0 0 10px;
       font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic;
       font-weight: 700;
-      font-size: 1.72rem;
-      color: var(--encre);
-      text-align: center;
+      font-size: clamp(1.24rem, 1.9vw, 1.56rem);
+      color: var(--terre);
     }
 
-    .story-card p {
-      margin: 0 0 12px;
-      font-size: 1.02rem;
-      font-weight: 500;
-      line-height: 1.68;
-      color: var(--encre);
-      text-align: center;
+    .subtitle {
+      margin: 0 auto;
+      max-width: 720px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(1.12rem, 1.55vw, 1.3rem);
+      line-height: 1.45;
+      color: var(--encre-douce);
     }
 
-    .story-card p:last-child {
-      margin-bottom: 0;
-    }
-
-    .archive-grid {
+    .events-list {
+      max-width: 920px;
+      margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-      align-items: start;
+      gap: 32px 52px;
     }
 
-    .archive-photo {
-      margin: 0;
-      padding: 0;
+    .event-item {
+      padding: 6px 18px 22px;
+      text-align: center;
       background: transparent;
       border: none;
+      border-bottom: 1px solid rgba(22, 35, 38, 0.2);
       box-shadow: none;
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000 15%,
+        #000 85%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000 15%,
+        #000 85%,
+        transparent 100%
+      );
+      transition: transform 0.2s ease;
     }
 
-    .archive-photo img {
-      display: block;
-      width: 100%;
-      height: 320px;
-      object-fit: cover;
-      border-radius: 0;
-      filter: grayscale(100%) contrast(1.04);
-      -webkit-mask-image:
-        linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
-        linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
-      -webkit-mask-composite: source-in;
-      mask-image:
-        linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
-        linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
-      mask-composite: intersect;
+    .event-item:hover {
+      transform: translateY(-1px);
     }
 
-    .archive-photo figcaption {
-      margin-top: 8px;
-      text-align: center;
+    .event-tag {
+      display: inline-block;
+      margin-bottom: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terre);
+    }
+
+    .event-title {
+      margin: 0 0 7px;
       font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic;
       font-weight: 700;
-      font-size: 1.06rem;
-      color: var(--encre);
+      font-size: clamp(1.38rem, 2.2vw, 1.66rem);
+      line-height: 1.14;
+      color: #000000;
+      text-decoration: underline;
+      text-decoration-color: rgba(22, 35, 38, 0.26);
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
     }
 
-    .quote-box {
+    .event-desc {
       margin: 0 auto;
-      max-width: 760px;
-      padding: 6px 20px;
-      text-align: center;
-      border: none;
-      background: transparent;
+      max-width: 36ch;
       font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic;
-      font-weight: 700;
-      font-size: 1.38rem;
-      line-height: 1.5;
-      color: var(--encre);
-    }
-
-    /* Bandeau contact harmonisé avec index.html */
-    .contact-bar {
-      width: 100%;
-      max-width: 1020px;
-      margin: 34px auto 0;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: rgba(22, 35, 38, 0.76);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 6px 18px;
-    }
-
-    .contact-item {
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 0.78rem;
       font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-      transition: opacity 0.2s ease;
-    }
-
-    .contact-item:hover {
-      opacity: 0.78;
+      font-size: 1.12rem;
+      line-height: 1.48;
+      color: var(--encre-douce);
     }
 
     @media (max-width: 720px) {
       body {
-        padding: 46px 12px 24px;
+        padding: 52px 14px 48px;
       }
 
-      .nav-links {
-        gap: 8px 14px;
+      .top-bar {
+        padding: 0 4px 12px;
       }
 
       .nav-photo-wrap {
@@ -350,33 +329,22 @@
         height: 28px;
       }
 
-      .archive-grid {
+      .nav-photo-logo {
+        height: 26px;
+      }
+
+      .events-list {
         grid-template-columns: 1fr;
-      }
-
-      .archive-photo img {
-        height: 250px;
-      }
-
-      .story-card {
-        padding: 2px 4px;
-      }
-
-      .contact-bar {
-        border-radius: 16px;
-        padding: 8px 12px;
-        gap: 4px 12px;
-      }
-
-      .contact-item {
-        font-size: 0.72rem;
-        white-space: normal;
-        text-align: center;
+        gap: 24px;
       }
     }
   </style>
 </head>
 <body>
+  <div class="bg-after-beach" aria-hidden="true">
+    <img id="after-beach-img" src="coucher-de-soleil.jpg" alt="">
+  </div>
+
   <div class="lang-switch" aria-label="Langue">
     <span aria-hidden="true">🌐</span>
     <select id="lang-select">
@@ -392,9 +360,17 @@
     <nav class="nav-links" aria-label="Navigation">
       <a class="nav-link" href="index.html">
         <span class="nav-title" data-i18n="nav_home">Accueil</span>
+        <span class="nav-photo-wrap">
+          <img
+            class="nav-photo nav-photo-logo"
+            src="logo-dauphin1.jpg?v=3"
+            alt="Logo Le Dauphin Plage"
+            onerror="if (!this.dataset.fb) { this.dataset.fb = '1'; this.src = 'dauphinplage.jpg?v=3'; } else { this.parentElement.style.display = 'none'; }"
+          >
+        </span>
       </a>
 
-      <a class="nav-link is-active" href="notre-histoire.html">
+      <a class="nav-link" href="notre-histoire.html">
         <span class="nav-title" data-i18n="nav_story">Notre histoire</span>
         <span class="nav-photo-wrap">
           <img class="nav-photo nav-photo-story" src="https://raw.githubusercontent.com/royersamuel1-sketch/bistrot-de-sam/main/georges-feu-de-bois.webp" alt="" aria-hidden="true">
@@ -415,15 +391,37 @@
         </span>
       </a>
 
-      <a class="nav-link" href="carte-des-vins.html">
-        <span class="nav-title" data-i18n="nav_wines">Nos vins</span>
+      <a class="nav-link" href="aperitifs-boissons.html">
+        <span class="nav-title" data-i18n="nav_aperitifs">Nos boissons</span>
         <span class="nav-photo-wrap">
-          <img class="nav-photo" src="nos-vins.jpg?v=2" alt="" aria-hidden="true">
+          <img
+            class="nav-photo nav-photo-aperitifs"
+            src="boissons_2.jpg?v=1"
+            alt=""
+            aria-hidden="true"
+            onerror="if (!this.dataset.fb) { this.dataset.fb = '1'; this.src = 'boisson.jpeg?v=1'; } else if (this.dataset.fb === '1') { this.dataset.fb = '2'; this.src = 'apero1.jpg?v=2'; } else { this.parentElement.style.display = 'none'; }"
+          >
         </span>
       </a>
 
-      <a class="nav-link" href="soirees.html">
+      <a class="nav-link" href="carte-des-vins.html">
+        <span class="nav-title" data-i18n="nav_wines">Nos vins</span>
+        <span class="nav-photo-wrap">
+          <img class="nav-photo nav-photo-wines" src="nos-vins.jpg?v=2" alt="" aria-hidden="true">
+        </span>
+      </a>
+
+      <a class="nav-link is-active" href="soirees.html">
         <span class="nav-title" data-i18n="nav_evenings">Nos soirées</span>
+        <span class="nav-photo-wrap">
+          <img
+            class="nav-photo nav-photo-evenings"
+            src="image-soiree.jpg?v=2"
+            alt=""
+            aria-hidden="true"
+            onerror="if (!this.dataset.fb) { this.dataset.fb = '1'; this.src = 'image-soiree.jpeg?v=2'; } else { this.parentElement.style.display = 'none'; }"
+          >
+        </span>
       </a>
 
       <a class="nav-link" href="reservation.html">
@@ -438,85 +436,56 @@
 
   <main>
     <section class="hero">
-      <h1 data-i18n="title">Notre histoire</h1>
+      <h1 data-i18n="title">After Beach &amp; Soirées</h1>
+      <p class="heritage-line" data-i18n="heritage">Un héritage vivant à la plage des dauphins.</p>
       <p class="subtitle" data-i18n="subtitle">
-        Il y a soixante-dix ans, Georges imaginait cette plage et sa cuisine au feu de bois, un esprit de partage qui anime encore aujourd'hui le Bistrot de Sam.
+        Apéros dorés au bord de l'eau, sets acoustiques et nuits méditerranéennes face à la baie.
       </p>
     </section>
 
-    <div class="story-container">
-      <section class="story-card">
-        <h2 data-i18n="sec1_title">Georges et l'origine de la plage</h2>
-        <p data-i18n="sec1_p1">
-          Tout commence il y a soixante-dix ans sur le sable blond de Cavalaire. Georges, visionnaire attaché aux matières brutes et à la vie au grand air, façonne cette plage comme un refuge simple entre pins maritimes et Méditerranée.
-        </p>
-        <p data-i18n="sec1_p2">
-          Dès les premiers étés, il installe une cuisine au feu de bois : des braises vives pour saisir la pêche du jour, parfumer les légumes du soleil et réunir autour d'une même table pêcheurs, familles et voyageurs.
-        </p>
-      </section>
+    <section class="events-list" aria-label="Programmation">
+      <article class="event-item">
+        <span class="event-tag" data-i18n="e1_tag">18h30 · Jeudi</span>
+        <h2 class="event-title" data-i18n="e1_title">Golden Hour &amp; Rosé</h2>
+        <p class="event-desc" data-i18n="e1_desc">Tapas de la mer, cuvées fraîches de Provence et sélection vinyl lounge.</p>
+      </article>
 
-      <section class="archive-grid" aria-label="Archives photographiques">
-        <figure class="archive-photo">
-          <img id="photo-georges" src="https://raw.githubusercontent.com/royersamuel1-sketch/bistrot-de-sam/main/georges-feu-de-bois.webp" alt="Georges aux fourneaux devant la cheminée au feu de bois">
-          <figcaption data-i18n="cap1">Georges aux commandes de la cheminée au feu de bois</figcaption>
-        </figure>
+      <article class="event-item">
+        <span class="event-tag" data-i18n="e2_tag">19h30 · Vendredi</span>
+        <h2 class="event-title" data-i18n="e2_title">Acoustic Sunset</h2>
+        <p class="event-desc" data-i18n="e2_desc">Guitare, voix et cocktails d'été pendant que le ciel s'embrase.</p>
+      </article>
 
-        <figure class="archive-photo">
-          <img id="photo-plage" src="plage-dauphin-archives.webp" alt="Vue d'archive de la plage et de la cabane Dauphin">
-          <figcaption data-i18n="cap2">Les premiers étés sur le sable, entre parasols et cabane d'origine</figcaption>
-        </figure>
-      </section>
+      <article class="event-item">
+        <span class="event-tag" data-i18n="e3_tag">20h00 · Samedi</span>
+        <h2 class="event-title" data-i18n="e3_title">After Beach Live</h2>
+        <p class="event-desc" data-i18n="e3_desc">Percussions, DJ set solaire et assiettes à partager jusqu'à minuit.</p>
+      </article>
 
-      <blockquote class="quote-box" data-i18n="quote">
-        « Une belle plage ne se résume pas au sable : c'est la chaleur d'un feu de bois, le sel sur la peau et le temps qui s'arrête. »
-      </blockquote>
-
-      <section class="story-card story-legacy">
-        <h2 data-i18n="sec2_title">Un héritage vivant au Bistrot de Sam</h2>
-        <p data-i18n="sec2_p1">
-          Au fil des décennies, les parasols et les barques ont évolué, mais l'élan donné par Georges est resté intact : privilégier le produit vrai, la convivialité sans artifice et l'horizon de la baie.
-        </p>
-      </section>
-    </div>
-
-    <div class="contact-bar" aria-label="Contact et accès">
-      <a class="contact-item" href="tel:+33494000000" data-i18n="c_phone">📞 Appeler : 04 94 00 00 00</a>
-      <span class="contact-item" data-i18n="c_address">📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer</span>
-      <a class="contact-item" href="mailto:contact@bistrotdesam.fr?subject=Contact%20%E2%80%94%20Bistrot%20de%20Sam" data-i18n="c_email">✉️ Contact : contact@bistrotdesam.fr</a>
-      <a class="contact-item" href="https://www.google.com/maps/search/?api=1&query=12+Quai+des+Pecheurs+83240+Cavalaire-sur-Mer" target="_blank" rel="noopener" data-i18n="c_directions">🧭 Itinéraire</a>
-    </div>
+      <article class="event-item">
+        <span class="event-tag" data-i18n="e4_tag">18h00 · Dimanche</span>
+        <h2 class="event-title" data-i18n="e4_title">Riviera Chill</h2>
+        <p class="event-desc" data-i18n="e4_desc">Fin de week-end tout en douceur, spritz maison et vue sur l'horizon.</p>
+      </article>
+    </section>
   </main>
 
   <script>
     (function () {
-      const attachFallbacks = (img, list) => {
-        let idx = 0;
-        img.addEventListener("error", () => {
-          if (idx < list.length) {
-            img.src = list[idx++];
-          }
-        });
-      };
-
-      const imgGeorges = document.getElementById("photo-georges");
-      const imgPlage = document.getElementById("photo-plage");
-
-      if (imgGeorges) {
-        attachFallbacks(imgGeorges, [
-          "georges-feu-de-bois.webp",
-          "georges-feu-de-bois.jpg",
-          "images/georges-feu-de-bois.webp",
-          "images/georges-feu-de-bois.jpg"
-        ]);
-      }
-
-      if (imgPlage) {
-        attachFallbacks(imgPlage, [
-          "plage-dauphin-archives.jpg",
-          "images/plage-dauphin-archives.webp",
-          "images/plage-dauphin-archives.jpg"
-        ]);
-      }
+      const img = document.getElementById("after-beach-img");
+      const fallbacks = [
+        "coucher-de-soleil.png",
+        "coucher-de-soleil.webp",
+        "after-beach.jpg",
+        "images/coucher-de-soleil.jpg",
+        "assets/coucher-de-soleil.jpg"
+      ];
+      let i = 0;
+      img.addEventListener("error", () => {
+        if (i < fallbacks.length) {
+          img.src = fallbacks[i++];
+        }
+      });
     })();
 
     const translations = {
@@ -525,120 +494,130 @@
         nav_story: "Notre histoire",
         nav_suggestions: "Nos suggestions",
         nav_menu: "Notre carte",
+        nav_aperitifs: "Nos boissons",
         nav_wines: "Nos vins",
         nav_evenings: "Nos soirées",
         nav_reserve: "Réserver une table",
         nav_reviews: "Avis",
-        title: "Notre histoire",
-        subtitle: "Il y a soixante-dix ans, Georges imaginait cette plage et sa cuisine au feu de bois, un esprit de partage qui anime encore aujourd'hui le Bistrot de Sam.",
-        sec1_title: "Georges et l'origine de la plage",
-        sec1_p1: "Tout commence il y a soixante-dix ans sur le sable blond de Cavalaire. Georges, visionnaire attaché aux matières brutes et à la vie au grand air, façonne cette plage comme un refuge simple entre pins maritimes et Méditerranée.",
-        sec1_p2: "Dès les premiers étés, il installe une cuisine au feu de bois : des braises vives pour saisir la pêche du jour, parfumer les légumes du soleil et réunir autour d'une même table pêcheurs, familles et voyageurs.",
-        cap1: "Georges aux commandes de la cheminée au feu de bois",
-        cap2: "Les premiers étés sur le sable, entre parasols et cabane d'origine",
-        quote: "« Une belle plage ne se résume pas au sable : c'est la chaleur d'un feu de bois, le sel sur la peau et le temps qui s'arrête. »",
-        sec2_title: "Un héritage vivant au Bistrot de Sam",
-        sec2_p1: "Au fil des décennies, les parasols et les barques ont évolué, mais l'élan donné par Georges est resté intact : privilégier le produit vrai, la convivialité sans artifice et l'horizon de la baie.",
-        c_phone: "📞 Appeler : 04 94 00 00 00",
-        c_address: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
-        c_email: "✉️ Contact : contact@bistrotdesam.fr",
-        c_directions: "🧭 Itinéraire"
+        title: "After Beach & Soirées",
+        heritage: "Un héritage vivant à la plage des dauphins.",
+        subtitle: "Apéros dorés au bord de l'eau, sets acoustiques et nuits méditerranéennes face à la baie.",
+        e1_tag: "18h30 · Jeudi",
+        e1_title: "Golden Hour & Rosé",
+        e1_desc: "Tapas de la mer, cuvées fraîches de Provence et sélection vinyl lounge.",
+        e2_tag: "19h30 · Vendredi",
+        e2_title: "Acoustic Sunset",
+        e2_desc: "Guitare, voix et cocktails d'été pendant que le ciel s'embrase.",
+        e3_tag: "20h00 · Samedi",
+        e3_title: "After Beach Live",
+        e3_desc: "Percussions, DJ set solaire et assiettes à partager jusqu'à minuit.",
+        e4_tag: "18h00 · Dimanche",
+        e4_title: "Riviera Chill",
+        e4_desc: "Fin de week-end tout en douceur, spritz maison et vue sur l'horizon."
       },
       en: {
         nav_home: "Home",
         nav_story: "Our Story",
         nav_suggestions: "Today's Specials",
         nav_menu: "Our Menu",
+        nav_aperitifs: "Our Drinks",
         nav_wines: "Our Wines",
         nav_evenings: "Our Evenings",
         nav_reserve: "Book a table",
         nav_reviews: "Reviews",
-        title: "Our Story",
-        subtitle: "Seventy years ago, Georges envisioned this beach and its wood-fired kitchen—a spirit of sharing that still guides Bistrot de Sam today.",
-        sec1_title: "Georges and the birth of the beach",
-        sec1_p1: "It all began seventy years ago on the golden sand of Cavalaire. Georges, a visionary devoted to honest ingredients and open-air living, shaped this beach as a welcoming haven between coastal pines and the Mediterranean.",
-        sec1_p2: "From the very first summers, he built a wood-fired kitchen: glowing embers to sear the catch of the day, perfume sun-ripened vegetables and bring fishermen, families and travelers together.",
-        cap1: "Georges tending the wood-fired hearth",
-        cap2: "Early summers on the sand, with umbrellas and the original beach hut",
-        quote: "“A great beach is more than sand: it is the warmth of a wood fire, salt on the skin and time standing still.”",
-        sec2_title: "A living legacy at Bistrot de Sam",
-        sec2_p1: "Over the decades, umbrellas and boats have changed, yet Georges's spirit remains intact: authentic produce, effortless warmth and views across the bay.",
-        c_phone: "📞 Call: +33 4 94 00 00 00",
-        c_address: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
-        c_email: "✉️ Contact: contact@bistrotdesam.fr",
-        c_directions: "🧭 Directions"
+        title: "After Beach & Evenings",
+        heritage: "A living heritage at La Plage des Dauphins.",
+        subtitle: "Golden waterside aperitifs, acoustic sets and Mediterranean nights overlooking the bay.",
+        e1_tag: "6:30 PM · Thursday",
+        e1_title: "Golden Hour & Rosé",
+        e1_desc: "Seafood tapas, chilled Provence cuvées and lounge vinyl.",
+        e2_tag: "7:30 PM · Friday",
+        e2_title: "Acoustic Sunset",
+        e2_desc: "Guitar, vocals and summer cocktails as the sky glows.",
+        e3_tag: "8:00 PM · Saturday",
+        e3_title: "After Beach Live",
+        e3_desc: "Percussion, sunny DJ set and sharing plates until midnight.",
+        e4_tag: "6:00 PM · Sunday",
+        e4_title: "Riviera Chill",
+        e4_desc: "Easygoing weekend close with homemade spritz and horizon views."
       },
       it: {
         nav_home: "Home",
         nav_story: "La nostra storia",
         nav_suggestions: "I nostri suggerimenti",
         nav_menu: "La nostra carta",
+        nav_aperitifs: "Le nostre bevande",
         nav_wines: "I nostri vini",
         nav_evenings: "Le nostre serate",
         nav_reserve: "Prenota un tavolo",
         nav_reviews: "Recensioni",
-        title: "La nostra storia",
-        subtitle: "Settant'anni fa Georges ha ideato questa spiaggia e la sua cucina a legna, uno spirito di condivisione che anima ancora oggi il Bistrot de Sam.",
-        sec1_title: "Georges e l'origine della spiaggia",
-        sec1_p1: "Tutto inizia settant'anni fa sulla sabbia di Cavalaire. Georges, legato alle materie autentiche e alla vita all'aria aperta, immagina questo luogo tra pini marittimi e Mediterraneo.",
-        sec1_p2: "Fin dalle prime estati realizza una cucina a legna: braci vive per il pescato del giorno, verdure profumate dal sole e tavolate condivise.",
-        cap1: "Georges al focolare a legna",
-        cap2: "Le prime estati sulla sabbia, tra ombrelloni e la struttura originaria",
-        quote: "«Una spiaggia non è solo sabbia: è il calore di un fuoco a legna, il sale sulla pelle e il tempo che si ferma.»",
-        sec2_title: "Un'eredità viva al Bistrot de Sam",
-        sec2_p1: "Con i decenni tutto si è rinnovato, ma l'impronta di Georges resta intatta: prodotti sinceri, accoglienza naturale e vista sulla baia.",
-        c_phone: "📞 Chiama: 04 94 00 00 00",
-        c_address: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
-        c_email: "✉️ Contatto: contact@bistrotdesam.fr",
-        c_directions: "🧭 Indicazioni"
+        title: "After Beach & Serate",
+        heritage: "Un'eredità viva alla Plage des Dauphins.",
+        subtitle: "Aperitivi dorati sul mare, set acustici e notti mediterranee davanti alla baia.",
+        e1_tag: "18:30 · Giovedì",
+        e1_title: "Golden Hour & Rosé",
+        e1_desc: "Tapas di mare, vini freschi di Provenza e selezione lounge.",
+        e2_tag: "19:30 · Venerdì",
+        e2_title: "Acoustic Sunset",
+        e2_desc: "Chitarra, voce e cocktail estivi al tramonto.",
+        e3_tag: "20:00 · Sabato",
+        e3_title: "After Beach Live",
+        e3_desc: "Percussioni, DJ set solare e piatti da condividere fino a mezzanotte.",
+        e4_tag: "18:00 · Domenica",
+        e4_title: "Riviera Chill",
+        e4_desc: "Chiusura di weekend rilassata, spritz fatto in casa e orizzonte."
       },
       es: {
         nav_home: "Inicio",
         nav_story: "Nuestra historia",
         nav_suggestions: "Nuestras sugerencias",
         nav_menu: "Nuestra carta",
+        nav_aperitifs: "Nuestras bebidas",
         nav_wines: "Nuestros vinos",
         nav_evenings: "Nuestras noches",
         nav_reserve: "Reservar una mesa",
         nav_reviews: "Reseñas",
-        title: "Nuestra historia",
-        subtitle: "Hace setenta años, Georges creó esta playa y su cocina a la leña, un espíritu que sigue vivo en Bistrot de Sam.",
-        sec1_title: "Georges y el origen de la playa",
-        sec1_p1: "Todo empieza hace setenta años en la arena de Cavalaire. Georges, enamorado de los productos sinceros y la vida al aire libre, dio forma a este rincón entre pinos y mar.",
-        sec1_p2: "Desde los primeros veranos levantó una cocina a la leña: brasas vivas para la pesca del día, verduras del sol y mesas compartidas.",
-        cap1: "Georges al frente de la cocina de leña",
-        cap2: "Primeros veranos en la arena, con sombrillas y la caseta original",
-        quote: "«Una playa no es solo arena: es el calor de la leña, la sal en la piel y el tiempo deteniéndose.»",
-        sec2_title: "Un legado vivo en Bistrot de Sam",
-        sec2_p1: "Con los años han cambiado las sombrillas y las barcas, pero la esencia de Georges sigue intacta frente a la bahía.",
-        c_phone: "📞 Llamar: 04 94 00 00 00",
-        c_address: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
-        c_email: "✉️ Contacto: contact@bistrotdesam.fr",
-        c_directions: "🧭 Ruta"
+        title: "After Beach & Veladas",
+        heritage: "Un legado vivo en La Plage des Dauphins.",
+        subtitle: "Aperitivos dorados junto al mar, sets acústicos y noches mediterráneas frente a la bahía.",
+        e1_tag: "18:30 · Jueves",
+        e1_title: "Golden Hour & Rosé",
+        e1_desc: "Tapas del mar, vinos frescos de Provenza y música lounge.",
+        e2_tag: "19:30 · Viernes",
+        e2_title: "Acoustic Sunset",
+        e2_desc: "Guitarra, voz y cócteles de verano al atardecer.",
+        e3_tag: "20:00 · Sábado",
+        e3_title: "After Beach Live",
+        e3_desc: "Percusión, DJ set solar y platos para compartir hasta medianoche.",
+        e4_tag: "18:00 · Domingo",
+        e4_title: "Riviera Chill",
+        e4_desc: "Cierre de fin de semana relajado, spritz casero y horizonte."
       },
       de: {
         nav_home: "Startseite",
         nav_story: "Unsere Geschichte",
         nav_suggestions: "Unsere Empfehlungen",
         nav_menu: "Unsere Karte",
+        nav_aperitifs: "Unsere Getränke",
         nav_wines: "Unsere Weine",
         nav_evenings: "Unsere Abende",
         nav_reserve: "Tisch reservieren",
         nav_reviews: "Bewertungen",
-        title: "Unsere Geschichte",
-        subtitle: "Vor siebzig Jahren schuf Georges diesen Strand samt Holzkohle- und Feuerküche – ein Geist, der im Bistrot de Sam fortlebt.",
-        sec1_title: "Georges und die Anfänge am Strand",
-        sec1_p1: "Vor siebzig Jahren begann alles am Strand von Cavalaire. Georges prägte diesen Ort zwischen Pinien und Mittelmeer als offenen Treffpunkt.",
-        sec1_p2: "Schon in den ersten Sommern richtete er eine Küche am Holzfeuer ein: Glut für den Tagesfang, sonnengereiftes Gemüse und lange Tafeln.",
-        cap1: "Georges an der Feuerstelle",
-        cap2: "Frühe Sommer am Strand mit Schirmen und ursprünglichem Pavillon",
-        quote: "„Ein Strand ist mehr als Sand: Es ist die Wärme des Holzfeuers, Salz auf der Haut und stille Zeit.“",
-        sec2_title: "Ein lebendiges Erbe im Bistrot de Sam",
-        sec2_p1: "Über die Jahrzehnte haben sich Schirme und Boote gewandelt, doch Georges' Handschrift bleibt an der Bucht spürbar.",
-        c_phone: "📞 Anrufen: 04 94 00 00 00",
-        c_address: "📍 12 Quai des Pêcheurs, 83240 Cavalaire-sur-Mer",
-        c_email: "✉️ Kontakt: contact@bistrotdesam.fr",
-        c_directions: "🧭 Route"
+        title: "After Beach & Abende",
+        heritage: "Ein lebendiges Erbe an der Plage des Dauphins.",
+        subtitle: "Goldene Aperitifs am Wasser, Akustik-Sets und mediterrane Nächte mit Blick auf die Bucht.",
+        e1_tag: "18:30 · Donnerstag",
+        e1_title: "Golden Hour & Rosé",
+        e1_desc: "Meeres-Tapas, frische Provence-Cuvées und Lounge-Vinyl.",
+        e2_tag: "19:30 · Freitag",
+        e2_title: "Acoustic Sunset",
+        e2_desc: "Gitarre, Gesang und Sommer-Cocktails zum Sonnenuntergang.",
+        e3_tag: "20:00 · Samstag",
+        e3_title: "After Beach Live",
+        e3_desc: "Percussion, sonniges DJ-Set und Platten zum Teilen bis Mitternacht.",
+        e4_tag: "18:00 · Sonntag",
+        e4_title: "Riviera Chill",
+        e4_desc: "Entspannter Wochenausklang mit Haus-Spritz und Meerblick."
       }
     };
 
@@ -660,5 +639,3 @@
   </script>
 </body>
 </html>
-
-```
