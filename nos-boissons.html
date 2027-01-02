@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suggestions du jour — Bistrot de Sam</title>
+  <style>
+    :root {
+      --lagon: #1f6f78;
+      --lagon-profond: #144d54;
+      --sable: #d9b37c;
+      --pin: #2f5d46;
+      --terre: #8a471a;
+      --encre: #102326;
+      --encre-douce: #2a4347;
+    }
+
+    html, body {
+      min-height: 100%;
+      margin: 0;
+      scroll-behavior: smooth;
+      background: transparent;
+    }
+
+    html {
+      position: relative;
+      background-color: #eef3f0;
+    }
+
+    html::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(235, 245, 247, 0.48) 0%,
+          rgba(247, 242, 230, 0.40) 52%,
+          rgba(220, 238, 236, 0.54) 100%
+        ),
+        url("dauphin-plage.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+
+    body {
+      color: var(--encre);
+      font-family: Georgia, "Times New Roman", serif;
+      padding: 58px 20px 64px;
+      box-sizing: border-box;
+    }
+
+    .top-bar {
+      max-width: 1120px;
+      margin: 0 auto 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    nav .nav-btn,
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-family: Arial, sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-bottom-width: 3px;
+      transition: transform 0.18s ease, filter 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .nav-btn:active {
+      transform: translateY(1px);
+      border-bottom-width: 1.5px;
+    }
+
+    .nav-btn.is-active {
+      outline: 2px solid rgba(255, 255, 255, 0.92);
+      outline-offset: 1px;
+    }
+
+    .nav-home {
+      background: linear-gradient(145deg, #4b6b72 0%, #2c474d 100%);
+      border-bottom-color: #16262a;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(22, 38, 42, 0.24);
+    }
+
+    .nav-suggestions {
+      background: linear-gradient(145deg, #27a6b3 0%, #166c75 100%);
+      border-bottom-color: #0c3d42;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(12, 61, 66, 0.24);
+    }
+
+    .nav-menu {
+      background: linear-gradient(145deg, #f3c677 0%, #dc9d47 100%);
+      border-bottom-color: #8f5818;
+      color: #2b1504;
+      box-shadow: 0 3px 10px rgba(110, 66, 15, 0.24);
+    }
+
+    .nav-wines {
+      background: linear-gradient(145deg, #984461 0%, #642239 100%);
+      border-bottom-color: #38101e;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(56, 16, 30, 0.24);
+    }
+
+    .nav-evenings {
+      background: linear-gradient(145deg, #e06d43 0%, #a83c1b 100%);
+      border-bottom-color: #5e1d0a;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(94, 29, 10, 0.24);
+    }
+
+    .nav-reserve {
+      background: linear-gradient(145deg, #439b70 0%, #246345 100%);
+      border-bottom-color: #123625;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(18, 54, 37, 0.24);
+    }
+
+    .nav-reviews {
+      background: linear-gradient(145deg, #4b8fd6 0%, #255894 100%);
+      border-bottom-color: #123054;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(18, 48, 84, 0.24);
+    }
+
+    .nav-story {
+      background: linear-gradient(145deg, #7c5ca8 0%, #4e3473 100%);
+      border-bottom-color: #291842;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(41, 24, 66, 0.26);
+    }
+
+    .lang-switch {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 21;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      background-color: rgba(247, 245, 238, 0.94);
+      border: 1.5px solid var(--lagon);
+      border-bottom-width: 3px;
+      border-radius: 999px;
+      font-family: Arial, sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--lagon-profond);
+      box-shadow: 0 3px 8px rgba(20, 77, 84, 0.16);
+    }
+
+    .lang-switch select {
+      border: none;
+      background: transparent;
+      font-family: Arial, sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--lagon-profond);
+      cursor: pointer;
+    }
+
+    .hero {
+      max-width: 920px;
+      margin: 6px auto 26px;
+      text-align: center;
+    }
+
+    h1 {
+      font-style: italic;
+      font-weight: 900;
+      font-size: clamp(2.2rem, 5vw, 3.3rem);
+      margin: 0 0 8px;
+      color: var(--lagon-profond);
+      text-shadow: 0 2px 20px rgba(255, 255, 255, 0.96);
+    }
+
+    .suggestions-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .suggestion-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Titres sans lien, non cliquables, couleurs intensifiées et bords fondus */
+    .cat-label {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border: none;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 900;
+      font-size: 1.24rem;
+      cursor: default;
+      -webkit-mask-image: radial-gradient(ellipse 97% 92% at 50% 50%, #000 68%, rgba(0, 0, 0, 0.55) 86%, transparent 100%);
+      mask-image: radial-gradient(ellipse 97% 92% at 50% 50%, #000 68%, rgba(0, 0, 0, 0.55) 86%, transparent 100%);
+    }
+
+    .cat-entrees {
+      background: radial-gradient(ellipse at center, rgba(39, 166, 179, 0.68) 0%, rgba(22, 108, 117, 0.42) 74%, transparent 100%);
+      color: #ffffff;
+      text-shadow: 0 1px 8px rgba(12, 61, 66, 0.75);
+    }
+
+    .cat-plats {
+      background: radial-gradient(ellipse at center, rgba(224, 109, 67, 0.70) 0%, rgba(168, 60, 27, 0.44) 74%, transparent 100%);
+      color: #ffffff;
+      text-shadow: 0 1px 8px rgba(94, 29, 10, 0.75);
+    }
+
+    .cat-desserts {
+      background: radial-gradient(ellipse at center, rgba(152, 68, 97, 0.70) 0%, rgba(100, 34, 57, 0.44) 74%, transparent 100%);
+      color: #ffffff;
+      text-shadow: 0 1px 8px rgba(56, 16, 30, 0.75);
+    }
+
+    /* Cadres sans lien, 3 couleurs intensifiées, bords fondus dans le décor */
+    .col-card {
+      padding: 24px 26px;
+      border: none;
+      border-radius: 34px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      min-height: 150px;
+      -webkit-mask-image: radial-gradient(ellipse 97% 95% at 50% 50%, #000 70%, rgba(0, 0, 0, 0.52) 88%, transparent 100%);
+      mask-image: radial-gradient(ellipse 97% 95% at 50% 50%, #000 70%, rgba(0, 0, 0, 0.52) 88%, transparent 100%);
+    }
+
+    .col-card-entrees {
+      background: radial-gradient(ellipse at center, rgba(39, 166, 179, 0.48) 0%, rgba(31, 111, 120, 0.28) 72%, transparent 100%);
+    }
+
+    .col-card-plats {
+      background: radial-gradient(ellipse at center, rgba(224, 109, 67, 0.48) 0%, rgba(168, 60, 27, 0.28) 72%, transparent 100%);
+    }
+
+    .col-card-desserts {
+      background: radial-gradient(ellipse at center, rgba(152, 68, 97, 0.48) 0%, rgba(100, 34, 57, 0.28) 72%, transparent 100%);
+    }
+
+    .suggestions-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .suggestion-row,
+    .empty-note {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 1.08rem;
+      line-height: 1.38;
+      color: var(--encre);
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.92);
+    }
+
+    .suggestion-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(16, 35, 38, 0.14);
+    }
+
+    .suggestion-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .suggestion-price {
+      white-space: nowrap;
+      font-weight: 900;
+      color: #4f1d09;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.85);
+    }
+
+    .empty-note {
+      margin: 0;
+      text-align: center;
+    }
+
+    @media (max-width: 920px) {
+      body {
+        padding-top: 18px;
+      }
+
+      .suggestions-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lang-switch {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <nav class="nav-links" aria-label="Navigation">
+      <a class="nav-btn nav-home" href="index.html" data-i18n="nav_home">Accueil</a>
+      <a class="nav-btn nav-suggestions is-active" href="suggestions_jour.html" data-i18n="nav_suggestions">Suggestions du jour</a>
+      <a class="nav-btn nav-menu" href="carte.html" data-i18n="nav_menu">Carte du restaurant</a>
+      <a class="nav-btn nav-wines" href="carte-des-vins.html" data-i18n="nav_wines">Carte des vins</a>
+      <a class="nav-btn nav-evenings" href="soirees.html" data-i18n="nav_evenings">Les soirées</a>
+      <a class="nav-btn nav-reserve" href="reservation.html" data-i18n="nav_reserve">Réserver une table</a>
+      <a class="nav-btn nav-reviews" href="avis.html" data-i18n="nav_reviews">Avis</a>
+      <a class="nav-btn nav-story" href="notre-histoire.html" data-i18n="nav_story">Notre histoire</a>
+    </nav>
+
+    <div class="lang-switch" aria-label="Langue">
+      <span aria-hidden="true">🌐</span>
+      <select id="lang-select">
+        <option value="fr">FR</option>
+        <option value="en">EN</option>
+        <option value="it">IT</option>
+        <option value="es">ES</option>
+        <option value="de">DE</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 data-i18n="title">Suggestions du jour</h1>
+    </section>
+
+    <section class="suggestions-grid" aria-label="Suggestions par catégorie">
+      <div class="suggestion-col">
+        <div class="cat-label cat-entrees" data-i18n="btn_entrees">Entrées</div>
+        <div class="col-card col-card-entrees">
+          <ul class="suggestions-list">
+            <li class="suggestion-row">
+              <span data-i18n="item_tian">Tataki de Thon Rouge, Crudités Asiatiques et Yazabi</span>
+              <span class="suggestion-price">18 €</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="suggestion-col">
+        <div class="cat-label cat-plats" data-i18n="btn_plats">Plats</div>
+        <div class="col-card col-card-plats">
+          <ul class="suggestions-list">
+            <li class="suggestion-row">
+              <span data-i18n="item_loup">Loup de ligne rôti au fenouil</span>
+              <span class="suggestion-price">29 €</span>
+            </li>
+            <li class="suggestion-row">
+              <span data-i18n="item_criee">Assiette de la criée à partager</span>
+              <span class="suggestion-price">34 €</span>
+            </li>
+            <li class="suggestion-row">
+              <span data-i18n="item_poulpe">Poulpe grillé aux herbes de garrigue</span>
+              <span class="suggestion-price">27 €</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="suggestion-col">
+        <div class="cat-label cat-desserts" data-i18n="btn_desserts">Desserts</div>
+        <div class="col-card col-card-desserts">
+          <p class="empty-note" data-i18n="dessert_soon">Suggestions sucrées à l'ardoise du jour</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const translations = {
+      fr: {
+        nav_home: "Accueil",
+        nav_suggestions: "Suggestions du jour",
+        nav_menu: "Carte du restaurant",
+        nav_wines: "Carte des vins",
+        nav_evenings: "Les soirées",
+        nav_reserve: "Réserver une table",
+        nav_reviews: "Avis",
+        nav_story: "Notre histoire",
+        title: "Suggestions du jour",
+        btn_entrees: "Entrées",
+        btn_plats: "Plats",
+        btn_desserts: "Desserts",
+        item_tian: "Tataki de Thon Rouge, Crudités Asiatiques et Yazabi",
+        item_loup: "Loup de ligne rôti au fenouil",
+        item_criee: "Assiette de la criée à partager",
+        item_poulpe: "Poulpe grillé aux herbes de garrigue",
+        dessert_soon: "Suggestions sucrées à l'ardoise du jour"
+      },
+      en: {
+        nav_home: "Home",
+        nav_suggestions: "Daily Specials",
+        nav_menu: "Restaurant Menu",
+        nav_wines: "Wine List",
+        nav_evenings: "Evenings",
+        nav_reserve: "Book a table",
+        nav_reviews: "Reviews",
+        nav_story: "Our Story",
+        title: "Daily Specials",
+        btn_entrees: "Starters",
+        btn_plats: "Mains",
+        btn_desserts: "Desserts",
+        item_tian: "Red Tuna Tataki, Asian Crudités and Yazabi",
+        item_loup: "Line-caught sea bass roasted with fennel",
+        item_criee: "Fish market sharing platter",
+        item_poulpe: "Grilled octopus with garrigue herbs",
+        dessert_soon: "Sweet specials on today's chalkboard"
+      },
+      it: {
+        nav_home: "Home",
+        nav_suggestions: "Suggerimenti del giorno",
+        nav_menu: "Carta del ristorante",
+        nav_wines: "Carta dei vini",
+        nav_evenings: "Le serate",
+        nav_reserve: "Prenota un tavolo",
+        nav_reviews: "Recensioni",
+        nav_story: "La nostra storia",
+        title: "Suggerimenti del giorno",
+        btn_entrees: "Antipasti",
+        btn_plats: "Piatti",
+        btn_desserts: "Dolci",
+        item_tian: "Tataki di Tonno Rosso, Crudités Asiatiche e Yazabi",
+        item_loup: "Spigola all'amo arrosto al finocchietto",
+        item_criee: "Piatto del mercato da condividere",
+        item_poulpe: "Polpo alla griglia alle erbe della macchia",
+        dessert_soon: "Proposte dolci sulla lavagna del giorno"
+      },
+      es: {
+        nav_home: "Inicio",
+        nav_suggestions: "Sugerencias del día",
+        nav_menu: "Carta del restaurante",
+        nav_wines: "Carta de vinos",
+        nav_evenings: "Las veladas",
+        nav_reserve: "Reservar mesa",
+        nav_reviews: "Opiniones",
+        nav_story: "Nuestra historia",
+        title: "Sugerencias del día",
+        btn_entrees: "Entrantes",
+        btn_plats: "Platos",
+        btn_desserts: "Postres",
+        item_tian: "Tataki de Atún Rojo, Crudités Asiáticas y Yazabi",
+        item_loup: "Lubina de anzuelo asada al hinojo",
+        item_criee: "Bandeja de lonja para compartir",
+        item_poulpe: "Pulpo a la brasa con hierbas de garriga",
+        dessert_soon: "Sugerencias dulces en la pizarra del día"
+      },
+      de: {
+        nav_home: "Startseite",
+        nav_suggestions: "Tagesempfehlungen",
+        nav_menu: "Speisekarte",
+        nav_wines: "Weinkarte",
+        nav_evenings: "Die Abende",
+        nav_reserve: "Tisch reservieren",
+        nav_reviews: "Bewertungen",
+        nav_story: "Unsere Geschichte",
+        title: "Tagesempfehlungen",
+        btn_entrees: "Vorspeisen",
+        btn_plats: "Hauptgerichte",
+        btn_desserts: "Desserts",
+        item_tian: "Roter-Thunfisch-Tataki, asiatische Crudités und Yazabi",
+        item_loup: "Wilder Wolfsbarsch mit Fenchel gebraten",
+        item_criee: "Fischmarkt-Platte zum Teilen",
+        item_poulpe: "Gegrillter Oktopus mit Garrigue-Kräutern",
+        dessert_soon: "Süße Empfehlungen auf der Tagestafel"
+      }
+    };
+
+    const langSelect = document.getElementById("lang-select");
+    function applyLang(lang) {
+      const dict = translations[lang] || translations.fr;
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      localStorage.setItem("bistrot_lang", lang);
+    }
+
+    const savedLang = localStorage.getItem("bistrot_lang") || "fr";
+    langSelect.value = savedLang;
+    applyLang(savedLang);
+    langSelect.addEventListener("change", () => applyLang(langSelect.value));
+  </script>
+</body>
+</html>
