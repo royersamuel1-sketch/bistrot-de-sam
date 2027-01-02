@@ -50,7 +50,7 @@
     body {
       color: var(--encre);
       font-family: "Plus Jakarta Sans", Arial, sans-serif;
-      padding: 16px 18px 64px;
+      padding: 14px 16px 64px;
       overflow-x: hidden;
     }
 
@@ -86,17 +86,29 @@
     }
 
     .top-bar {
-      max-width: 1260px;
+      max-width: 1380px;
       margin: 0 auto 24px;
-      padding: 0 92px 14px;
+      padding: 0 88px 16px;
       border-bottom: 1px solid rgba(22, 35, 38, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .nav-links {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 10px 14px;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 8px 10px;
       align-items: end;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .nav-secondary-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 18px;
     }
 
     .nav-item {
@@ -106,7 +118,8 @@
       justify-content: flex-end;
       text-decoration: none;
       color: var(--encre);
-      padding: 4px 6px;
+      padding: 4px 4px;
+      min-width: 112px;
       background: transparent;
       border: none;
       transition: transform 0.2s ease, opacity 0.2s ease;
@@ -120,7 +133,7 @@
       font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic;
       font-weight: 700;
-      font-size: clamp(0.95rem, 1.25vw, 1.12rem);
+      font-size: clamp(0.86rem, 1.05vw, 1.02rem);
       line-height: 1.12;
       color: #000000;
       text-align: center;
@@ -138,8 +151,8 @@
 
     .nav-thumb-wrap {
       width: 100%;
-      max-width: 190px;
-      height: 44px;
+      max-width: 150px;
+      height: 36px;
       margin-top: 4px;
       overflow: hidden;
       display: flex;
@@ -185,16 +198,48 @@
     .nav-thumb-transats    { object-position: center 58%; }
 
     .nav-item-pill {
+      position: relative;
+      overflow: hidden;
       justify-content: center;
-      min-height: 40px;
-      border-radius: 12px;
+      min-width: 210px;
+      min-height: 42px;
+      padding: 8px 18px;
+      border-radius: 14px;
       background:
-        radial-gradient(120% 140% at 15% 110%, rgba(31, 111, 120, 0.14) 0%, rgba(247, 241, 227, 0.22) 100%);
+        radial-gradient(120% 140% at 15% 110%, rgba(31, 111, 120, 0.16) 0%, rgba(39, 166, 179, 0.08) 45%, rgba(247, 241, 227, 0.22) 100%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(214, 236, 234, 0.28) 100%);
       border: 1px solid rgba(20, 77, 84, 0.16);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .nav-item-pill::after {
+      content: "";
+      position: absolute;
+      inset: -35% -12% 0;
+      pointer-events: none;
+      background:
+        radial-gradient(65% 52% at 22% 96%, rgba(255, 255, 255, 0.42) 0%, transparent 72%),
+        radial-gradient(75% 58% at 76% 104%, rgba(31, 111, 120, 0.14) 0%, transparent 74%);
+      transform: translateY(4px);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+      opacity: 0.85;
     }
 
     .nav-item-pill:hover {
-      border-color: rgba(20, 77, 84, 0.3);
+      border-color: rgba(20, 77, 84, 0.28);
+    }
+
+    .nav-item-pill:hover::after {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .nav-item-pill .nav-label {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(1.02rem, 1.3vw, 1.2rem);
     }
 
     .hero {
@@ -287,13 +332,13 @@
       color: var(--encre-douce);
     }
 
-    @media (max-width: 1020px) {
+    @media (max-width: 1120px) {
       .top-bar {
-        padding: 0 0 14px;
+        padding: 0 0 16px;
       }
 
       .nav-links {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
 
@@ -311,6 +356,11 @@
     @media (max-width: 600px) {
       .nav-links {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav-item-pill {
+        min-width: 0;
+        flex: 1 1 140px;
       }
 
       .lang-switch {
@@ -333,7 +383,7 @@
   </div>
 
   <header class="top-bar">
-    <nav class="nav-links" aria-label="Navigation">
+    <nav class="nav-links" aria-label="Navigation principale">
       <a class="nav-item" href="index.html">
         <span class="nav-label" data-i18n="nav_home">Accueil</span>
         <span class="nav-thumb-wrap">
@@ -414,7 +464,9 @@
           >
         </span>
       </a>
+    </nav>
 
+    <div class="nav-secondary-row" aria-label="Réservation et avis">
       <a class="nav-item nav-item-pill" href="reservation.html">
         <span class="nav-label" data-i18n="nav_reserve">Réserver une table</span>
       </a>
@@ -422,7 +474,7 @@
       <a class="nav-item nav-item-pill" href="avis.html">
         <span class="nav-label" data-i18n="nav_reviews">Avis</span>
       </a>
-    </nav>
+    </div>
   </header>
 
   <main>
